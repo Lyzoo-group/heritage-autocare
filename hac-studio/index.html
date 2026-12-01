@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Heritage Team Studio</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+@font-face{font-family:'Futura PT';src:url('../assets/fonts/futura-pt-medium.woff') format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Futura PT';src:url('../assets/fonts/futura-pt-demi.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Futura PT';src:url('../assets/fonts/futura-pt-bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#171717;--dark:#0D0D0D;--red:#FF0000;--red2:#C4001A;--line:#E5E7EB;--muted:#6B7280;--soft:#F7F7F8;--f:'Futura PT',sans-serif;--i:Inter,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#F3F4F6;color:var(--ink);font-family:var(--i);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+a{color:var(--red2)}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:var(--f);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+a.btn{color:var(--ink);text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}.btn.ghost:hover{border-color:#fff}
+.btn.sm{height:34px;padding:0 12px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;line-height:1}
+.icon:hover{border-color:var(--ink)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#374151}
+label.f small{font-weight:400;color:var(--muted)}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;font-size:15px}
+textarea.inp{height:auto;min-height:84px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{border-color:var(--red);outline:none}
+.count{font-weight:400;color:var(--muted);font-size:12px}.count.over{color:var(--red2);font-weight:600}
+/* sign in */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--dark) radial-gradient(1200px 600px at 20% 0%,#2a0b0f 0%,transparent 60%)}
+.card{width:min(420px,100%);display:flex;flex-direction:column;gap:20px;padding:36px;border-radius:20px;background:#141414;border:1px solid rgba(255,255,255,.12);color:#F5F5F5}
+.card img{height:36px;width:auto;align-self:flex-start}
+.card h1{margin:0;font-family:var(--f);font-weight:700;font-size:28px;letter-spacing:.02em;text-transform:uppercase}
+.card p{margin:0;color:rgba(255,255,255,.65);font-size:15px;line-height:1.6}
+.card label.f{color:#F5F5F5}.card .inp{background:#0D0D0D;border-color:rgba(255,255,255,.2);color:#fff}
+.err{color:#FF6B6B;font-size:14px;min-height:20px;margin:0}
+/* app shell */
+.top{position:sticky;top:0;z-index:40;height:64px;display:flex;align-items:center;gap:24px;padding:0 24px;background:var(--dark);color:#fff}
+.top img{height:28px;width:auto}
+.top nav{display:flex;gap:8px;flex:1}
+.top nav button{height:64px;padding:0 10px;background:none;border:0;border-bottom:2px solid transparent;color:rgba(255,255,255,.6);font-family:var(--f);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.top nav button[aria-current="page"]{color:#fff;border-bottom-color:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9CA3AF}.dot.on{background:#22C55E}
+main.wrap{max-width:1200px;margin:0 auto;padding:32px 24px 96px}
+h2.t{margin:0;font-family:var(--f);font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.list{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.item .th{width:120px;aspect-ratio:3/2;border-radius:8px;background:#111 center/cover no-repeat}
+.item h3{margin:0 0 4px;font-family:var(--f);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.item p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#DCFCE7;color:#166534}.tag.d{background:#FEF3C7;color:#92400E}.tag.h{background:#E5E7EB;color:#374151}
+.empty{padding:40px;text-align:center;border:1px dashed #D1D5DB;border-radius:14px;color:var(--muted);background:#fff}
+/* editor */
+.ebar{position:sticky;top:64px;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.ebar .status{color:var(--muted);font-size:13px;margin-right:auto}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;max-width:1440px;margin:0 auto;padding:24px}
+@media (max-width:1080px){.ed{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:16px;align-self:start;position:sticky;top:180px;max-height:calc(100vh - 200px);overflow:auto;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.side h3{margin:0;font-family:var(--f);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.slugbox{display:flex;align-items:center;border:1px solid #D1D5DB;border-radius:10px;overflow:hidden;background:#fff}
+.slugbox span{padding:0 0 0 10px;color:var(--muted);font-size:13px;white-space:nowrap}
+.slugbox input{border:0;height:40px;flex:1;min-width:0;padding:0 10px 0 2px;font-size:14px}
+.slugbox input:focus{outline:none}
+.page{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.hero{padding:40px clamp(20px,4vw,56px) 36px;background:var(--dark);color:#fff;display:flex;flex-direction:column;gap:16px}
+.hero .eyebrow{display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:32px;height:3px;background:var(--red);flex:none}
+.hero .eyebrow input{background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:#fff;font-family:var(--f);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;padding:4px 0;width:100%}
+.hero textarea{background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:#fff;resize:none;overflow:hidden;font-family:var(--f);font-weight:700;font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;padding:4px 0}
+.hero input:focus,.hero textarea:focus{outline:none;border-bottom-color:var(--red)}
+.hero .meta{color:rgba(255,255,255,.6);font-size:14px}
+.body{padding:32px clamp(20px,4vw,56px) 48px;display:flex;flex-direction:column;gap:28px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;border:2px dashed #D1D5DB;border-radius:16px;background:var(--soft);color:var(--muted);text-align:center;padding:20px}
+.drop.over{border-color:var(--red);background:#FFF5F5}
+.drop img{max-width:100%;max-height:520px;border-radius:12px;display:block}
+.imgtools{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.blk{position:relative;border:1px solid transparent;border-radius:16px;padding:12px;transition:border-color .15s}
+.blk:hover,.blk:focus-within{border-color:#D1D5DB}
+.blk.panel{background:var(--soft)}
+.btools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.btools .lbl{font-family:var(--f);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.cells{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cell{min-width:0;display:flex;flex-direction:column;gap:8px}
+.cell.e{min-height:140px;align-items:center;justify-content:center;border:2px dashed #D1D5DB;border-radius:12px;background:#fff;flex-direction:row;gap:10px;padding:16px}
+.rte{min-height:120px;padding:14px 16px;border:1px solid #D1D5DB;border-radius:12px;background:#fff;font-family:var(--i);font-size:17px;line-height:1.7;color:#374151;overflow-wrap:anywhere}
+.rte:focus{outline:none;border-color:var(--red)}
+.rte:empty::before{content:attr(data-ph);color:#9CA3AF}
+.rte p,.rte h2,.rte h3,.rte h4,.rte blockquote,.rte ul,.rte ol{margin:0 0 12px}
+.rte h2{font-family:var(--f);font-weight:700;font-size:28px;line-height:1.15;text-transform:uppercase;color:#171717}
+.rte h3{font-family:var(--f);font-weight:600;font-size:22px;line-height:1.3;color:#171717}
+.rte h4{font-family:var(--f);font-weight:600;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#171717}
+.rte blockquote{padding:6px 0 6px 20px;border-left:3px solid var(--red);font-family:var(--f);font-weight:500;font-size:21px;line-height:1.4;color:#171717}
+.rte a{color:var(--red2);text-decoration:underline}
+.rte hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.rte strong,.rte b{color:#171717}
+.celltools{display:flex;gap:6px;justify-content:flex-end}
+.addb{display:flex;justify-content:center}
+.addb .btn{border-style:dashed}
+.cta{border-radius:16px;background:var(--dark);color:#fff;padding:24px;display:flex;flex-direction:column;gap:12px}
+.cta textarea,.cta input{background:#141414;border:1px solid rgba(255,255,255,.2);color:#fff}
+/* toolbar */
+.tb{position:sticky;top:122px;z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tb.off{opacity:.5}
+.tb button,.tb select{height:34px;min-width:34px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:none;font-size:14px}
+.tb button:hover{border-color:var(--line);background:var(--soft)}
+.tb button.on{background:#FEE2E2;border-color:#FCA5A5}
+.tb select{border-color:var(--line)}
+.tb .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.tb .sw{display:inline-flex;gap:3px;align-items:center}
+.tb .sw button{min-width:22px;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.tb .hint{font-size:12px;color:var(--muted);margin-left:auto;padding:0 6px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55)}
+.box{width:min(640px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:18px;background:#fff}
+.box h3{margin:0;font-family:var(--f);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.box p,.box li{margin:0;color:#374151;line-height:1.6;font-size:15px}
+.box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lay{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.lay:hover,.lay.on{border-color:var(--red);background:#FFF5F5}
+.lay .bars{display:flex;gap:6px;height:44px}
+.lay .bars i{display:block;border-radius:6px;background:#D1D5DB}
+.lay span{font-size:13px;font-weight:600}
+.prev{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#111}
+.prev .pb{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--dark);color:#fff}
+.prev .pb strong{font-family:var(--f);letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-right:auto}
+.prev .stage{flex:1;display:flex;justify-content:center;overflow:auto;padding:16px}
+.prev iframe{width:100%;max-width:100%;height:100%;border:0;border-radius:10px;background:#fff}
+.prev.phone iframe{width:390px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(680px,92vw);padding:14px 18px;border-radius:12px;background:var(--dark);color:#fff;font-size:15px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.toast.bad{background:#7F1D1D}
+.progress{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#374151}
+</style>
+</head>
+<body>
+<div id="login" class="hidden">
+  <form class="card" id="loginForm" autocomplete="on">
+    <img src="../assets/logo-heritage.webp" alt="Heritage Auto Care">
+    <h1>Team studio</h1>
+    <p>Sign in to write and publish blog posts.</p>
+    <label class="f">Username<input class="inp" name="u" autocomplete="username" required></label>
+    <label class="f">Password<input class="inp" name="p" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn red" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <img src="../assets/logo-heritage.webp" alt="Heritage Auto Care">
+    <nav aria-label="Studio"><button type="button" aria-current="page" data-act="go-list">Blog</button></nav>
+    <button type="button" class="chip" data-act="github"><span class="dot" id="ghDot"></span><span id="ghText">GitHub not connected</span></button>
+    <button type="button" class="chip" data-act="signout">Sign out</button>
+  </header>
+  <div id="view"></div>
+</div>
+
+<input type="file" id="filePick" accept="image/*" class="hidden">
+
+<script>
+'use strict';
+/* ================= settings ================= */
+const CFG = {
+  owner: 'Lyzoo-group', repo: 'heritage-autocare', branch: 'main', site: 'https://heritageautocare.co.uk',
+  // SHA-256 of "username:password". The page only ever compares hashes; publishing needs a GitHub token on top.
+  userHash: 'bcc6f88c0e17c2319ce1ff547d9ba811e8ef06d460a17cfdafed73e73f90ec04',
+  maxImg: 1600,
+};
+const LAYOUTS = {
+  '1':       { name: 'One column',             parts: [1],          basis: 100 },
+  '1-1':     { name: 'Two columns',            parts: [1, 1],       basis: 280 },
+  '1-1-1':   { name: 'Three columns',          parts: [1, 1, 1],    basis: 220 },
+  '1-1-1-1': { name: 'Four columns',           parts: [1, 1, 1, 1], basis: 180 },
+  '1-2':     { name: 'Narrow + wide',          parts: [1, 2],       basis: 260 },
+  '2-1':     { name: 'Wide + narrow',          parts: [2, 1],       basis: 260 },
+};
+const COLORS = [['Default', ''], ['Black', '#171717'], ['Grey', '#6B7280'], ['Heritage red', '#C4001A'], ['Bright red', '#FF0000']];
+const HILITES = [['None', ''], ['Light red', '#FDE8EA'], ['Light grey', '#F3F4F6'], ['Soft yellow', '#FFF3B0']];
+const SIZES = { '2': ['Small', 15], '3': ['Normal', 18], '5': ['Large', 22], '6': ['Extra large', 26] };
+const SIZE_KW = { 'x-small': 14, 'small': 15, 'medium': 18, 'large': 22, 'x-large': 26, 'xx-large': 30, 'xxx-large': 30 };
+
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const uid = () => Math.random().toString(36).slice(2, 10);
+const escH = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// for the published page: also neutralise { } so text can never become a {{ template hole }}
+const escP = t => escH(t).replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fmtDate = iso => { const d = new Date(iso + 'T12:00:00Z'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+const slugify = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function toast(msg, bad) { $$('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 9000 : 4500); }
+const siteRoot = () => new URL('../', location.href).href;           // the folder above /hac-studio/
+const sitePath = p => siteRoot() + String(p).replace(/^\//, '');
+
+/* ================= storage (drafts in this browser) ================= */
+const DB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('hac-studio', 1); r.onupgradeneeded = () => r.result.createObjectStore('drafts', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('drafts', mode); const st = t.objectStore('drafts'); const out = fn(st); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }); };
+  return { all: () => tx('readonly', s => s.getAll()), put: d => tx('readwrite', s => s.put(d)), del: id => tx('readwrite', s => s.delete(id)) };
+})();
+
+/* ================= GitHub ================= */
+const GH = {
+  token: () => localStorage.getItem('hac-gh-token') || '',
+  async api(path, opt = {}) {
+    const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + GH.token(), 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}), ...(opt.headers || {}) } });
+    if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} const err = new Error(`GitHub said ${r.status}${m ? ': ' + m : ''}`); err.status = r.status; throw err; }
+    return r.status === 204 ? null : r.json();
+  },
+  async check() { const r = await GH.api(`/repos/${CFG.owner}/${CFG.repo}`); return !!(r.permissions && r.permissions.push); },
+  async readText(path) {
+    const r = await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${CFG.branch}`, { headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + GH.token(), 'X-GitHub-Api-Version': '2022-11-28' }, cache: 'no-store' });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`Could not read ${path} from GitHub (${r.status})`);
+    return r.text();
+  },
+  // one commit with every file: [{path, text}|{path, blob}]
+  async commit(files, message, onStep) {
+    const base = `/repos/${CFG.owner}/${CFG.repo}`;
+    onStep && onStep('Reading the latest version of the site…');
+    const ref = await GH.api(`${base}/git/ref/heads/${CFG.branch}`);
+    const head = ref.object.sha;
+    const commit = await GH.api(`${base}/git/commits/${head}`);
+    const tree = [];
+    for (const [i, f] of files.entries()) {
+      onStep && onStep(`Uploading ${i + 1} of ${files.length}: ${f.path}`);
+      const content = f.blob ? await blobToB64(f.blob) : b64utf8(f.text);
+      const b = await GH.api(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify({ content, encoding: 'base64' }) });
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+    }
+    onStep && onStep('Saving the change…');
+    const t = await GH.api(`${base}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+    const c = await GH.api(`${base}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
+    await GH.api(`${base}/git/refs/heads/${CFG.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) });
+    return c.sha;
+  },
+};
+const b64utf8 = s => { const u = new TextEncoder().encode(s); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(b); };
+const blobToB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
+// read a site file: from GitHub when connected (always newest), otherwise from this website
+async function readSite(path) {
+  if (GH.token()) { try { return await GH.readText(path); } catch (e) { if (e.status !== 401) throw e; } }
+  const r = await fetch(sitePath(path), { cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Could not read ${path} (${r.status})`);
+  return r.text();
+}
+
+/* ================= images ================= */
+const urlCache = new WeakMap();
+function imgURL(img) {
+  if (!img) return '';
+  if (img.blob) { if (!urlCache.has(img.blob)) urlCache.set(img.blob, URL.createObjectURL(img.blob)); return urlCache.get(img.blob); }
+  return img.src ? sitePath(img.src) : '';
+}
+function loadImage(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('That file could not be opened as an image.')); im.src = u; }); }
+function canvasBlob(cv, type, q) { return new Promise(res => cv.toBlob(b => res(b), type, q)); }
+async function encode(im, maxW, crop) {
+  let sw = im.naturalWidth, sh = im.naturalHeight, sx = 0, sy = 0;
+  if (crop) { const r = crop[0] / crop[1]; if (sw / sh > r) { const nw = sh * r; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy = (sh - nh) / 2; sh = nh; } }
+  const scale = Math.min(1, (crop ? crop[0] : maxW) / sw);
+  const w = Math.round(sw * scale), h = Math.round(sh * scale);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  if (crop) return { blob: await canvasBlob(cv, 'image/jpeg', 0.84), w, h, ext: 'jpg' };
+  let blob = await canvasBlob(cv, 'image/webp', 0.82), ext = 'webp';
+  if (!blob || blob.type !== 'image/webp') { blob = await canvasBlob(cv, 'image/jpeg', 0.85); ext = 'jpg'; }
+  return { blob, w, h, ext };
+}
+async function processImage(file, header) {
+  if (!file || !/^image\//.test(file.type)) throw new Error('Please choose an image file (JPG, PNG or WebP).');
+  const im = await loadImage(file);
+  const big = await encode(im, CFG.maxImg);
+  const out = { id: uid(), blob: big.blob, w: big.w, h: big.h, ext: big.ext };
+  if (header) {
+    const sm = await encode(im, 800); out.small = { blob: sm.blob, w: sm.w, h: sm.h, ext: sm.ext };
+    const og = await encode(im, 1200, [1200, 630]); out.og = { blob: og.blob, w: 1200, h: 630, ext: 'jpg' };
+  }
+  return out;
+}
+
+/* ================= rich text: clean up and turn into site markup ================= */
+const ALLOWED_BLOCK = new Set(['P', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'UL', 'OL', 'LI', 'HR']);
+const ALLOWED_INLINE = new Set(['STRONG', 'EM', 'U', 'S', 'A', 'BR', 'SPAN', 'SUB', 'SUP']);
+const RENAME = { B: 'STRONG', I: 'EM', STRIKE: 'S', DEL: 'S', INS: 'U', DIV: 'P', H1: 'H2', H5: 'H4', H6: 'H4', FONT: 'SPAN', SECTION: 'P', ARTICLE: 'P' };
+function cssColor(v) {
+  if (!v) return '';
+  const m = v.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?/i);
+  if (m) { if (m[4] !== undefined && +m[4] === 0) return ''; return '#' + [m[1], m[2], m[3]].map(x => (+x).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+  return /^#[0-9a-f]{3,6}$/i.test(v.trim()) ? v.trim().toUpperCase() : '';
+}
+function sizePx(v) { if (!v) return 0; v = v.trim(); if (SIZE_KW[v]) return SIZE_KW[v]; const m = v.match(/^([\d.]+)px$/); if (m) return Math.max(12, Math.min(40, Math.round(+m[1]))); const pt = v.match(/^([\d.]+)pt$/); if (pt) return Math.max(12, Math.min(40, Math.round(+pt[1] * 4 / 3))); return 0; }
+// returns a clean DocumentFragment (used for paste and before saving)
+function cleanHTML(html, pasted) {
+  const tpl = document.createElement('template'); tpl.innerHTML = html;
+  const walk = (node) => {
+    for (const ch of [...node.childNodes]) {
+      if (ch.nodeType === 8 || (ch.nodeType === 1 && /^(SCRIPT|STYLE|META|LINK|TITLE|IFRAME|OBJECT|IMG|SVG|VIDEO|AUDIO|CANVAS|INPUT|BUTTON|SELECT|TEXTAREA|FORM|TABLE|COLGROUP)$/.test(ch.tagName))) {
+        if (ch.tagName === 'TABLE') { const p = document.createElement('p'); p.textContent = ch.innerText || ch.textContent; ch.replaceWith(p); } else ch.remove();
+        continue;
+      }
+      if (ch.nodeType !== 1) continue;
+      let el = ch, tag = RENAME[el.tagName] || el.tagName;
+      const st = el.style || {};
+      // Google Docs and Word use spans with styles for bold / italic / underline
+      let wrap = [];
+      if (tag === 'SPAN') {
+        const fw = st.fontWeight; if (fw === 'bold' || +fw >= 600) wrap.push('STRONG');
+        if (st.fontStyle === 'italic') wrap.push('EM');
+        const td = (st.textDecorationLine || st.textDecoration || ''); if (/underline/.test(td)) wrap.push('U'); if (/line-through/.test(td)) wrap.push('S');
+      }
+      if (el.tagName === 'B' && /normal|400/.test(st.fontWeight || '')) tag = 'SPAN';
+      if (!ALLOWED_BLOCK.has(tag) && !ALLOWED_INLINE.has(tag)) { walk(el); el.replaceWith(...el.childNodes); continue; }
+      const n = document.createElement(tag);
+      if (tag === 'A') { const h = (el.getAttribute('href') || '').trim(); if (/^(https?:|mailto:|tel:|\/|#)/i.test(h)) n.setAttribute('href', h); else { walk(el); el.replaceWith(...el.childNodes); continue; } }
+      const s2 = [];
+      if (/^(P|H2|H3|H4|BLOCKQUOTE|LI)$/.test(tag)) { const ta = st.textAlign || el.getAttribute('align') || ''; if (/^(center|right|justify)$/.test(ta)) s2.push('text-align:' + ta); }
+      if (tag === 'SPAN' && !pasted) {
+        const c = cssColor(st.color || el.getAttribute('color')); if (c && c !== '#000000' && c !== '#374151') s2.push('color:' + c);
+        const bg = cssColor(st.backgroundColor); if (bg && bg !== '#FFFFFF') s2.push('background-color:' + bg);
+        let fs = sizePx(st.fontSize); const fsz = el.getAttribute('size'); if (!fs && fsz && SIZES[fsz]) fs = SIZES[fsz][1];
+        if (fs && fs !== 18 && fs !== 17 && fs !== 16) s2.push('font-size:' + fs + 'px');
+      }
+      if (s2.length) n.setAttribute('style', s2.join(';'));
+      n.append(...el.childNodes);
+      walk(n);
+      let out = n;
+      if (tag === 'SPAN' && !s2.length) { const frag = document.createDocumentFragment(); frag.append(...n.childNodes); out = frag; }
+      for (const w of wrap.reverse()) { const x = document.createElement(w); x.append(out); out = x; }
+      el.replaceWith(out);
+    }
+  };
+  walk(tpl.content);
+  // loose inline content at the top level goes into paragraphs
+  const frag = tpl.content, fixed = document.createDocumentFragment(); let p = null;
+  for (const ch of [...frag.childNodes]) {
+    const isBlock = ch.nodeType === 1 && ALLOWED_BLOCK.has(ch.tagName) && ch.tagName !== 'LI';
+    if (isBlock) { p = null; fixed.append(ch); continue; }
+    if (ch.nodeType === 3 && !ch.textContent.trim() && !p) continue;
+    if (ch.nodeType === 1 && ch.tagName === 'LI') { const ul = document.createElement('ul'); ul.append(ch); fixed.append(ul); p = null; continue; }
+    if (!p) { p = document.createElement('p'); fixed.append(p); }
+    p.append(ch);
+  }
+  // a paragraph must not hold lists, headings or other paragraphs: lift them out
+  const BLK = /^(P|H2|H3|H4|BLOCKQUOTE|UL|OL|HR)$/;
+  let bad;
+  while ((bad = [...fixed.querySelectorAll('p, h2, h3, h4')].find(x => [...x.children].some(k => BLK.test(k.tagName))))) {
+    const out = []; let run = null;
+    for (const k of [...bad.childNodes]) {
+      if (k.nodeType === 1 && BLK.test(k.tagName)) { run = null; out.push(k); continue; }
+      if (!run) { run = document.createElement(bad.tagName); if (bad.getAttribute('style')) run.setAttribute('style', bad.getAttribute('style')); out.push(run); }
+      run.append(k);
+    }
+    bad.replaceWith(...out.filter(x => !(x.nodeType === 1 && !BLK.test(x.tagName) && !x.textContent.trim() && !x.querySelector('br'))));
+  }
+  // drop empty paragraphs at start/end
+  for (const end of ['firstChild', 'lastChild']) { while (fixed[end] && fixed[end].nodeType === 1 && fixed[end].tagName === 'P' && !fixed[end].textContent.trim() && !fixed[end].querySelector('br+br')) fixed[end].remove(); }
+  return fixed;
+}
+const fragHTML = f => { const d = document.createElement('div'); d.append(f.cloneNode(true)); return d.innerHTML; };
+
+const ST = {
+  P: 'margin:0; font-family:Inter, sans-serif; font-size:18px; line-height:1.75; color:#374151; text-wrap:pretty;',
+  H2: "margin:14px 0 0; font-family:'Futura PT', sans-serif; font-weight:700; font-size:clamp(24px, 2.4vw, 32px); line-height:1.15; letter-spacing:0.01em; text-transform:uppercase; color:#171717; text-wrap:balance;",
+  H3: "margin:8px 0 0; font-family:'Futura PT', sans-serif; font-weight:600; font-size:clamp(20px, 1.8vw, 24px); line-height:1.3; color:#171717; text-wrap:balance;",
+  H4: "margin:6px 0 0; font-family:'Futura PT', sans-serif; font-weight:600; font-size:16px; line-height:1.4; letter-spacing:0.12em; text-transform:uppercase; color:#171717;",
+  BLOCKQUOTE: "margin:0; padding:6px 0 6px 24px; border-left:3px solid #FF0000; font-family:'Futura PT', sans-serif; font-weight:500; font-size:clamp(19px, 1.8vw, 23px); line-height:1.45; color:#171717;",
+  UL: 'margin:0; padding:0 0 0 24px; display:flex; flex-direction:column; gap:10px; font-family:Inter, sans-serif; font-size:18px; line-height:1.7; color:#374151;',
+  OL: 'margin:0; padding:0 0 0 24px; display:flex; flex-direction:column; gap:10px; font-family:Inter, sans-serif; font-size:18px; line-height:1.7; color:#374151;',
+  LI: 'padding-left:4px;',
+  HR: 'width:100%; margin:8px 0; border:0; border-top:1px solid #E5E7EB;',
+  STRONG: 'font-weight:700; color:#171717;',
+  A: 'color:#C4001A; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;',
+};
+// clean rich text -> {html, words} in the site's own inline styles
+function toSite(html) {
+  const frag = cleanHTML(html); let words = 0;
+  const ser = (node) => {
+    let out = '';
+    for (const ch of node.childNodes) {
+      if (ch.nodeType === 3) { words += (ch.textContent.match(/\S+/g) || []).length; out += escP(ch.textContent); continue; }
+      if (ch.nodeType !== 1) continue;
+      const tag = ch.tagName, inner = ser(ch);
+      const extra = ch.getAttribute('style') || '';
+      if (tag === 'BR') { out += '<br>'; continue; }
+      if (tag === 'HR') { out += `<hr style="${ST.HR}">`; continue; }
+      if (tag === 'A') {
+        const h = ch.getAttribute('href') || '#';
+        const ext = /^https?:/i.test(h) && !/^https?:\/\/(www\.)?heritageautocare\.co\.uk/i.test(h);
+        out += `<a href="${escP(h)}"${ext ? ' target="_blank" rel="noopener"' : ''} style="${ST.A}" style-hover="color:#171717;">${inner}</a>`; continue;
+      }
+      if (tag === 'SPAN') { out += extra ? `<span style="${escP(extra)};">${inner}</span>` : inner; continue; }
+      if (tag === 'EM' || tag === 'U' || tag === 'S' || tag === 'SUB' || tag === 'SUP') { out += `<${tag.toLowerCase()}>${inner}</${tag.toLowerCase()}>`; continue; }
+      if (tag === 'STRONG') { out += `<strong style="${ST.STRONG}">${inner}</strong>`; continue; }
+      if (ST[tag]) { if (tag === 'P' && !inner.replace(/<br>/g, '').trim()) continue; out += `<${tag.toLowerCase()} style="${ST[tag]}${extra ? ' ' + escP(extra) + ';' : ''}">${inner}</${tag.toLowerCase()}>`; continue; }
+      out += inner;
+    }
+    return out;
+  };
+  return { html: ser(frag), words };
+}
+
+/* ================= state ================= */
+const S = { posts: [], drafts: [], post: null, saveT: null, focusRte: null, tpl: null };
+function newPost() {
+  return { id: uid(), slug: '', slugTouched: false, published: false, title: '', category: '', date: todayISO(), metaTitle: '', metaDesc: '', cardTitle: '', excerpt: '',
+    header: { img: null, alt: '' }, blocks: [{ id: uid(), layout: '1', panel: false, cells: [{ type: 'text', html: '' }] }],
+    cta: { on: true, text: 'Visit us at our studio at Unit 11, Enterprise Park, Drakemire Drive, Glasgow G45 9EE. Tell us about your car and we’ll confirm the price once we’ve inspected it.', button: 'Get a free quote' },
+    updated: Date.now() };
+}
+
+/* ================= views ================= */
+function show(id) { $('#login').classList.toggle('hidden', id !== 'login'); $('#app').classList.toggle('hidden', id === 'login'); }
+async function start() {
+  if (sessionStorage.getItem('hac-auth') !== CFG.userHash) { show('login'); $('#loginForm [name=u]').focus(); return; }
+  show('app'); ghStatus(); await listView();
+}
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target;
+  const h = await sha256(f.u.value.trim().toLowerCase() + ':' + f.p.value);
+  if (h === CFG.userHash) { sessionStorage.setItem('hac-auth', h); f.reset(); $('#loginErr').textContent = ''; start(); }
+  else { $('#loginErr').textContent = 'That username or password is not right.'; f.p.select(); }
+});
+function ghStatus() { const on = !!GH.token(); $('#ghDot').classList.toggle('on', on); $('#ghText').textContent = on ? 'GitHub connected' : 'GitHub not connected'; }
+
+async function loadRegistry() {
+  try { const t = await readSite('hac-studio/posts.json'); S.posts = t ? (JSON.parse(t).posts || []) : []; } catch (e) { S.posts = []; toast(e.message, true); }
+  S.drafts = (await DB.all()).sort((a, b) => b.updated - a.updated);
+}
+async function listView() {
+  S.post = null; S.focusRte = null;
+  const v = $('#view'); v.innerHTML = '<main class="wrap"><p>Loading…</p></main>';
+  await loadRegistry();
+  const live = [...S.posts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const thumb = (src) => src ? `style="background-image:url('${escH(sitePath(src))}')"` : '';
+  v.innerHTML = `<main class="wrap">
+    <div class="spread"><h2 class="t">Blog posts</h2><div class="row"><button class="btn red" data-act="new">New post</button></div></div>
+    ${S.drafts.length ? `<h3 style="margin:32px 0 0;font-family:var(--f);letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--muted)">Drafts in this browser</h3>
+    <div class="list">${S.drafts.map(d => `<div class="item"><div class="th" ${d.header && d.header.img ? `style="background-image:url('${escH(imgURL(d.header.img))}')"` : ''}></div>
+      <div><h3>${escH(d.title || 'Untitled post')}</h3><p><span class="tag d">${d.published ? 'Unpublished changes' : 'Draft'}</span> · edited ${new Date(d.updated).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p></div>
+      <div class="row"><button class="btn sm" data-act="open-draft" data-id="${d.id}">Continue</button><button class="btn sm" data-act="del-draft" data-id="${d.id}">Delete</button></div></div>`).join('')}</div>` : ''}
+    <h3 style="margin:32px 0 0;font-family:var(--f);letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--muted)">On the website</h3>
+    <div class="list">${live.length ? live.map(p => `<div class="item"><div class="th" ${thumb(p.imageSmall || p.image)}></div>
+      <div><h3>${escH(p.cardTitle || p.title)}</h3><p><span class="tag">Live</span> · ${escH(fmtDate(p.date))} · /blog/${escH(p.slug)}${p.studio ? '' : ' · <span class="tag h">built by hand</span>'}</p></div>
+      <div class="row"><a class="btn sm" href="${escH(sitePath('blog/' + p.slug))}" target="_blank" rel="noopener">View</a>${p.studio ? `<button class="btn sm" data-act="edit-live" data-slug="${escH(p.slug)}">Edit</button>` : ''}</div></div>`).join('') : '<div class="empty">No posts yet.</div>'}</div>
+  </main>`;
+}
+
+/* ---------- editor ---------- */
+function layoutBars(key) { return `<div class="bars">${LAYOUTS[key].parts.map(p => `<i style="flex:${p}"></i>`).join('')}</div>`; }
+function editView() {
+  const P = S.post;
+  $('#view').innerHTML = `
+  <div class="ebar">
+    <button class="btn sm" data-act="go-list">← All posts</button>
+    <span class="status" id="saveStatus">Saved in this browser</span>
+    <button class="btn sm" data-act="preview">Preview</button>
+    <button class="btn sm" data-act="download">Download files</button>
+    <button class="btn sm red" data-act="publish">${P.published ? 'Update on website' : 'Publish'}</button>
+  </div>
+  <div class="ed">
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="tb off" id="tb" role="toolbar" aria-label="Text formatting">
+        <select id="tbBlock" aria-label="Text style"><option value="P">Paragraph</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option><option value="H4">Heading 4</option><option value="BLOCKQUOTE">Quote</option></select>
+        <span class="sep"></span>
+        <button type="button" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+        <button type="button" data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+        <button type="button" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+        <button type="button" data-cmd="superscript" title="Superscript" aria-label="Superscript">x²</button>
+        <button type="button" data-cmd="subscript" title="Subscript" aria-label="Subscript">x₂</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="insertUnorderedList" title="Bullet list" aria-label="Bullet list">• ≡</button>
+        <button type="button" data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1. ≡</button>
+        <button type="button" data-cmd="outdent" title="Decrease indent" aria-label="Decrease indent">⇤</button>
+        <button type="button" data-cmd="indent" title="Increase indent" aria-label="Increase indent">⇥</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="justifyLeft" title="Align left" aria-label="Align left">⟸</button>
+        <button type="button" data-cmd="justifyCenter" title="Centre" aria-label="Centre">≡</button>
+        <button type="button" data-cmd="justifyRight" title="Align right" aria-label="Align right">⟹</button>
+        <button type="button" data-cmd="justifyFull" title="Justify" aria-label="Justify">☰</button>
+        <span class="sep"></span>
+        <select id="tbSize" aria-label="Text size"><option value="">Size</option>${Object.entries(SIZES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>
+        <span class="sw" aria-label="Text colour">${COLORS.map(([n, c]) => `<button type="button" data-color="${c}" title="Text colour: ${n}" aria-label="Text colour: ${n}" style="background:${c || '#fff'}">${c ? '' : '×'}</button>`).join('')}</span>
+        <span class="sw" aria-label="Highlight">${HILITES.map(([n, c]) => `<button type="button" data-hilite="${c}" title="Highlight: ${n}" aria-label="Highlight: ${n}" style="background:${c || '#fff'}">${c ? '' : '×'}</button>`).join('')}</span>
+        <span class="sep"></span>
+        <button type="button" data-act="link" title="Add link" aria-label="Add link">🔗</button>
+        <button type="button" data-cmd="unlink" title="Remove link" aria-label="Remove link">⛓︎✕</button>
+        <button type="button" data-cmd="insertHorizontalRule" title="Divider line" aria-label="Divider line">―</button>
+        <button type="button" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">T̸</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button type="button" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+        <span class="hint" id="tbHint">Click into a text box to format</span>
+      </div>
+      <div class="page">
+        <div class="hero">
+          <div class="eyebrow"><label class="sr" for="fCat">Category</label><input id="fCat" data-f="category" placeholder="CATEGORY, E.G. CERAMIC COATING" value="${escH(P.category)}"></div>
+          <label class="sr" for="fTitle">Post title</label>
+          <textarea id="fTitle" data-f="title" rows="1" placeholder="WRITE THE POST TITLE">${escH(P.title)}</textarea>
+          <div class="meta">By Heritage Auto Care · <span id="mDate">${escH(fmtDate(P.date))}</span> · <span id="mMins">1</span> min read</div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="drop" id="hdrDrop" data-drop="header">${P.header.img ? `<img src="${escH(imgURL(P.header.img))}" alt="">` : '<strong>Header image</strong><span>Drag a picture here, or</span><button type="button" class="btn sm" data-act="pick-header">Choose image</button>'}</div>
+            <div class="imgtools">
+              ${P.header.img ? '<div class="row"><button type="button" class="btn sm" data-act="pick-header">Replace image</button><button type="button" class="btn sm" data-act="rm-header">Remove</button></div>' : ''}
+              <p style="margin:0;font-size:13px;color:var(--muted)">Best as a wide (landscape) picture, at least 1600 pixels across. It is resized and compressed for you.</p>
+              <label class="f">Describe the header image <small>(for Google and screen readers)</small><input class="inp" data-f="header.alt" value="${escH(P.header.alt)}" placeholder="e.g. Ceramic coating being applied to a black BMW bonnet"></label>
+            </div>
+          </div>
+          <div id="blocks"></div>
+          <div class="addb"><button class="btn" data-act="add-block">＋ Add block</button></div>
+          <div class="cta">
+            <label class="row" style="gap:10px;font-weight:600"><input type="checkbox" data-f="cta.on" ${P.cta.on ? 'checked' : ''}> Show the quote box at the end</label>
+            <label class="f" style="color:#fff">Quote box text<textarea class="inp" data-f="cta.text" rows="3">${escH(P.cta.text)}</textarea></label>
+            <label class="f" style="color:#fff">Button text <small style="color:rgba(255,255,255,.6)">(goes to the quote form)</small><input class="inp" data-f="cta.button" value="${escH(P.cta.button)}"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="side" aria-label="Post settings">
+      <h3>Post settings</h3>
+      <label class="f">Web address<div class="slugbox"><span>/blog/</span><input id="fSlug" data-f="slug" value="${escH(P.slug)}" ${P.published ? 'readonly title="The address can’t change after publishing"' : ''} placeholder="post-address"></div><small id="slugMsg"></small></label>
+      <label class="f">Search title <span class="count" id="cMT"></span><input class="inp" data-f="metaTitle" value="${escH(P.metaTitle)}" placeholder="Shown in Google, ideally under 60 characters"></label>
+      <label class="f">Search description <span class="count" id="cMD"></span><textarea class="inp" data-f="metaDesc" rows="4" placeholder="Shown under the title in Google, ideally under 160 characters">${escH(P.metaDesc)}</textarea></label>
+      <label class="f">Card title <small>(on the blog page; leave empty to use the post title)</small><input class="inp" data-f="cardTitle" value="${escH(P.cardTitle)}"></label>
+      <label class="f">Card text <small>(leave empty to use the search description)</small><textarea class="inp" data-f="excerpt" rows="3">${escH(P.excerpt)}</textarea></label>
+      <label class="f">Date shown on the post<input class="inp" type="date" data-f="date" value="${escH(P.date)}"></label>
+      <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.5">Fonts follow the Heritage style automatically. Drafts save in this browser as you type.</p>
+    </aside>
+  </div>`;
+  renderBlocks(); refreshSide(); autoGrow($('#fTitle'));
+}
+function cellStyle(layout, i) { const L = LAYOUTS[layout]; return `flex:${L.parts[i]} 1 ${L.basis === 100 ? '100%' : L.basis + 'px'}`; }
+function renderBlocks() {
+  syncText();
+  const P = S.post, host = $('#blocks');
+  host.innerHTML = P.blocks.map((b, bi) => `
+    <section class="blk${b.panel ? ' panel' : ''}" data-b="${bi}" aria-label="Block ${bi + 1}">
+      <div class="btools">
+        <span class="lbl">Block ${bi + 1} · ${LAYOUTS[b.layout].name}</span>
+        <button type="button" class="btn sm" data-act="layout" data-b="${bi}">Change grid</button>
+        <label class="row btn sm" style="gap:6px"><input type="checkbox" data-act="panel" data-b="${bi}" ${b.panel ? 'checked' : ''}> Grey panel</label>
+        <button type="button" class="icon" data-act="up" data-b="${bi}" aria-label="Move block up" ${bi === 0 ? 'disabled' : ''}>↑</button>
+        <button type="button" class="icon" data-act="down" data-b="${bi}" aria-label="Move block down" ${bi === P.blocks.length - 1 ? 'disabled' : ''}>↓</button>
+        <button type="button" class="icon" data-act="dup" data-b="${bi}" aria-label="Duplicate block">⧉</button>
+        <button type="button" class="icon" data-act="del" data-b="${bi}" aria-label="Delete block">✕</button>
+      </div>
+      <div class="cells">${b.cells.map((c, ci) => renderCell(b, bi, c, ci)).join('')}</div>
+    </section>`).join('');
+  $$('.rte', host).forEach(el => { el.innerHTML = S.post.blocks[+el.dataset.b].cells[+el.dataset.c].html || ''; });
+  updateMins();
+}
+function renderCell(b, bi, c, ci) {
+  const st = cellStyle(b.layout, ci), at = `data-b="${bi}" data-c="${ci}"`;
+  if (c.type === 'text') return `<div class="cell" style="${st}"><div class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text, block ${bi + 1} column ${ci + 1}" data-ph="Start writing…" ${at}></div><div class="celltools"><button type="button" class="btn sm" data-act="clear-cell" ${at}>Remove text box</button></div></div>`;
+  if (c.type === 'image') return `<div class="cell" style="${st}">
+      <div class="drop" data-drop="cell" ${at} style="min-height:160px">${c.img ? `<img src="${escH(imgURL(c.img))}" alt="" style="${c.shape ? `aspect-ratio:${c.shape};object-fit:cover;width:100%` : ''}">` : `<span>Drag a picture here, or</span><button type="button" class="btn sm" data-act="pick-cell" ${at}>Choose image</button>`}</div>
+      <label class="f">Describe the picture<input class="inp" data-cf="alt" ${at} value="${escH(c.alt || '')}" placeholder="What does it show?"></label>
+      <label class="f">Caption <small>(optional)</small><input class="inp" data-cf="caption" ${at} value="${escH(c.caption || '')}"></label>
+      <label class="f">Shape<select class="inp" data-cf="shape" ${at}>${[['', 'Original'], ['3 / 2', 'Landscape 3:2'], ['16 / 9', 'Wide 16:9'], ['1 / 1', 'Square'], ['4 / 5', 'Portrait 4:5']].map(([v, n]) => `<option value="${v}" ${(c.shape || '') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <div class="celltools">${c.img ? `<button type="button" class="btn sm" data-act="pick-cell" ${at}>Replace</button>` : ''}<button type="button" class="btn sm" data-act="clear-cell" ${at}>Remove picture</button></div></div>`;
+  return `<div class="cell e" style="${st}"><button type="button" class="btn" data-act="cell-text" ${at}>＋ Text</button><button type="button" class="btn" data-act="cell-image" ${at}>＋ Picture</button></div>`;
+}
+function syncText() { if (!S.post) return; $$('#blocks .rte').forEach(el => { const c = S.post.blocks[+el.dataset.b] && S.post.blocks[+el.dataset.b].cells[+el.dataset.c]; if (c && c.type === 'text') c.html = el.innerHTML; }); }
+function autoGrow(t) { if (!t) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function wordsOf(P) { let n = (P.title.match(/\S+/g) || []).length; for (const b of P.blocks) for (const c of b.cells) if (c.type === 'text') { const d = document.createElement('div'); d.innerHTML = c.html || ''; n += (d.textContent.match(/\S+/g) || []).length; } return n; }
+function updateMins() { const m = $('#mMins'); if (m) m.textContent = Math.max(1, Math.round(wordsOf(S.post) / 200)); }
+function refreshSide() {
+  const P = S.post; if (!P) return;
+  const mt = P.metaTitle.length, md = P.metaDesc.length;
+  $('#cMT').textContent = `${mt}/60`; $('#cMT').classList.toggle('over', mt > 60);
+  $('#cMD').textContent = `${md}/160`; $('#cMD').classList.toggle('over', md > 160);
+  const msg = $('#slugMsg'); const taken = !P.published && S.posts.some(x => x.slug === P.slug);
+  msg.textContent = !P.slug ? 'Fills in from the title' : taken ? 'Another post already uses this address' : (P.published ? 'heritageautocare.co.uk/blog/' + P.slug + ' (fixed once published)' : 'heritageautocare.co.uk/blog/' + P.slug);
+  msg.style.color = taken ? 'var(--red2)' : 'var(--muted)';
+  const d = $('#mDate'); if (d) d.textContent = fmtDate(P.date);
+}
+function setByPath(o, path, v) { const k = path.split('.'); let x = o; while (k.length > 1) x = x[k.shift()]; x[k[0]] = v; }
+function changed(full) {
+  if (!S.post) return; S.post.updated = Date.now(); $('#saveStatus').textContent = 'Saving…';
+  clearTimeout(S.saveT); S.saveT = setTimeout(saveDraft, 500);
+  if (full) renderBlocks();
+}
+async function saveDraft() { if (!S.post) return; syncText(); try { await DB.put(cloneForDB(S.post)); } catch (e) { $('#saveStatus') && ($('#saveStatus').textContent = 'Could not save the draft in this browser'); return; } const t = new Date(); $('#saveStatus') && ($('#saveStatus').textContent = 'Saved in this browser at ' + t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })); }
+function cloneForDB(P) { return structuredClone(P); }
+
+/* ---------- events ---------- */
+document.addEventListener('input', (e) => {
+  const t = e.target; if (!S.post) return;
+  if (t.dataset.f) {
+    let v = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset.f === 'slug') { v = v.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+/, ''); if (t.value !== v) t.value = v; S.post.slugTouched = !!v; }
+    setByPath(S.post, t.dataset.f, v);
+    if (t.dataset.f === 'title') { autoGrow(t); if (!S.post.slugTouched && !S.post.published) { S.post.slug = slugify(v); $('#fSlug').value = S.post.slug; } if (!S.post.metaTitle) {} updateMins(); }
+    refreshSide(); changed();
+  } else if (t.dataset.cf) { const c = S.post.blocks[+t.dataset.b].cells[+t.dataset.c]; c[t.dataset.cf] = t.value; if (t.dataset.cf === 'shape') renderBlocks(); changed(); }
+  else if (t.classList.contains('rte')) { S.post.blocks[+t.dataset.b].cells[+t.dataset.c].html = t.innerHTML; updateMins(); changed(); }
+});
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.f === 'slug' && S.post) { S.post.slug = slugify(t.value); t.value = S.post.slug; refreshSide(); changed(); } if (t.dataset.f === 'cta.on' || t.dataset.f === 'date') { setByPath(S.post, t.dataset.f, t.type === 'checkbox' ? t.checked : t.value); refreshSide(); changed(); } if (t.dataset.act === 'panel') { S.post.blocks[+t.dataset.b].panel = t.checked; changed(true); } });
+document.addEventListener('paste', (e) => {
+  const t = e.target.closest && e.target.closest('.rte'); if (!t) return;
+  e.preventDefault();
+  const html = e.clipboardData.getData('text/html'), txt = e.clipboardData.getData('text/plain');
+  let clean;
+  if (html) clean = fragHTML(cleanHTML(html, true));
+  else clean = txt.split(/\n{2,}/).map(p => `<p>${escH(p).replace(/\n/g, '<br>')}</p>`).join('');
+  document.execCommand('insertHTML', false, clean);
+});
+document.addEventListener('focusin', (e) => { const r = e.target.closest && e.target.closest('.rte'); if (r) { S.focusRte = r; $('#tb').classList.remove('off'); $('#tbHint').textContent = ''; } });
+document.addEventListener('selectionchange', () => {
+  if (!S.post || !$('#tb')) return;
+  const sel = getSelection(); const n = sel.anchorNode; const r = n && (n.nodeType === 1 ? n : n.parentElement); const in_ = r && r.closest('.rte');
+  if (!in_) return;
+  S.focusRte = in_; if (sel.rangeCount) S.lastRange = sel.getRangeAt(0).cloneRange();
+  let blk = r.closest('p,h2,h3,h4,blockquote,li,div.rte'); $('#tbBlock').value = blk && /^(P|H2|H3|H4|BLOCKQUOTE)$/.test(blk.tagName) ? blk.tagName : 'P';
+  for (const c of ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList']) { const b = $(`#tb [data-cmd="${c}"]`); if (b) b.classList.toggle('on', document.queryCommandState(c)); }
+});
+// keep the text selection when using the toolbar
+document.addEventListener('mousedown', (e) => { if (e.target.closest && e.target.closest('#tb button')) e.preventDefault(); });
+function exec(cmd, val) {
+  const r = S.focusRte; if (!r || !r.isConnected) return;
+  const sel = getSelection(); const inside = sel.rangeCount && r.contains(sel.anchorNode);
+  if (!inside || document.activeElement !== r) { r.focus(); if (S.lastRange && r.contains(S.lastRange.startContainer)) { sel.removeAllRanges(); sel.addRange(S.lastRange); } }
+  document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); S.focusRte.dispatchEvent(new Event('input', { bubbles: true })); }
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'tbBlock') { const v = e.target.value; exec('formatBlock', '<' + v.toLowerCase() + '>'); }
+  if (e.target.id === 'tbSize') { const v = e.target.value; if (v) exec('fontSize', v); e.target.value = ''; }
+});
+
+let pickTarget = null;
+$('#filePick').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f && pickTarget) await useImage(f, pickTarget); });
+async function useImage(file, target) {
+  try {
+    toast('Preparing the picture…');
+    const img = await processImage(file, target.kind === 'header');
+    if (target.kind === 'header') { S.post.header.img = img; changed(); editView(); }
+    else { const c = S.post.blocks[target.b].cells[target.c]; c.type = 'image'; c.img = img; changed(true); }
+  } catch (err) { toast(err.message, true); }
+}
+document.addEventListener('dragover', (e) => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+document.addEventListener('dragleave', (e) => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) d.classList.remove('over'); });
+document.addEventListener('drop', (e) => {
+  const d = e.target.closest && e.target.closest('[data-drop]'); if (!d) return; e.preventDefault(); d.classList.remove('over');
+  const f = e.dataTransfer.files[0]; if (!f) return;
+  useImage(f, d.dataset.drop === 'header' ? { kind: 'header' } : { kind: 'cell', b: +d.dataset.b, c: +d.dataset.c });
+});
+
+document.addEventListener('click', async (e) => {
+  const cb = e.target.closest && e.target.closest('#tb button');
+  if (cb) {
+    if (cb.dataset.cmd) exec(cb.dataset.cmd);
+    else if ('color' in cb.dataset) exec('foreColor', cb.dataset.color || '#374151');
+    else if ('hilite' in cb.dataset) exec('hiliteColor', cb.dataset.hilite || 'transparent');
+    else if (cb.dataset.act === 'link') linkDialog();
+    return;
+  }
+  const a = e.target.closest && e.target.closest('[data-act]'); if (!a || a.tagName === 'INPUT') return;
+  const act = a.dataset.act, bi = +a.dataset.b, ci = +a.dataset.c, P = S.post;
+  switch (act) {
+    case 'signout': sessionStorage.removeItem('hac-auth'); location.reload(); break;
+    case 'github': githubDialog(); break;
+    case 'go-list': if (P) await saveDraft(); listView(); break;
+    case 'new': S.post = newPost(); await DB.put(cloneForDB(S.post)); editView(); break;
+    case 'open-draft': S.post = S.drafts.find(d => d.id === a.dataset.id); editView(); break;
+    case 'del-draft': if (confirm('Delete this draft from this browser? Posts already on the website are not affected.')) { await DB.del(a.dataset.id); listView(); } break;
+    case 'edit-live': await openLive(a.dataset.slug); break;
+    case 'pick-header': pickTarget = { kind: 'header' }; $('#filePick').click(); break;
+    case 'rm-header': P.header.img = null; changed(); editView(); break;
+    case 'pick-cell': pickTarget = { kind: 'cell', b: bi, c: ci }; $('#filePick').click(); break;
+    case 'cell-text': P.blocks[bi].cells[ci] = { type: 'text', html: '' }; changed(true); setTimeout(() => { const r = $(`.rte[data-b="${bi}"][data-c="${ci}"]`); r && r.focus(); }, 0); break;
+    case 'cell-image': P.blocks[bi].cells[ci] = { type: 'image', img: null, alt: '', caption: '', shape: '' }; changed(true); break;
+    case 'clear-cell': syncText(); P.blocks[bi].cells[ci] = { type: 'empty' }; changed(true); break;
+    case 'add-block': layoutDialog(null); break;
+    case 'layout': layoutDialog(bi); break;
+    case 'up': case 'down': { syncText(); const j = act === 'up' ? bi - 1 : bi + 1; [P.blocks[bi], P.blocks[j]] = [P.blocks[j], P.blocks[bi]]; changed(true); break; }
+    case 'dup': syncText(); P.blocks.splice(bi + 1, 0, structuredClone({ ...P.blocks[bi], id: uid() })); changed(true); break;
+    case 'del': if (confirm('Delete this block and everything in it?')) { syncText(); P.blocks.splice(bi, 1); changed(true); } break;
+    case 'preview': await preview(); break;
+    case 'download': await download(); break;
+    case 'publish': await publish(); break;
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = $('.modal'); if (m) m.remove(); const pv = $('.prev'); if (pv) pv.remove(); } if (e.key === 'Enter' && e.target.id === 'fTitle') e.preventDefault(); });
+
+/* ---------- dialogs ---------- */
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`; m.addEventListener('click', ev => { if (ev.target === m) m.remove(); }); document.body.appendChild(m); const f = m.querySelector('input,button,select'); f && f.focus(); return m; }
+function layoutDialog(bi) {
+  const cur = bi == null ? null : S.post.blocks[bi].layout;
+  const m = modal(`<h3>${bi == null ? 'Add a block' : 'Change the grid'}</h3><p>Choose how the block is split. On phones the columns stack one under another.</p>
+    <div class="lays">${Object.entries(LAYOUTS).map(([k, L]) => `<button type="button" class="lay${k === cur ? ' on' : ''}" data-lay="${k}">${layoutBars(k)}<span>${L.name}</span></button>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-x>Cancel</button></div>`);
+  m.addEventListener('click', ev => {
+    if (ev.target.closest('[data-x]')) return m.remove();
+    const b = ev.target.closest('[data-lay]'); if (!b) return;
+    syncText(); const k = b.dataset.lay, n = LAYOUTS[k].parts.length, P = S.post;
+    if (bi == null) P.blocks.push({ id: uid(), layout: k, panel: false, cells: Array.from({ length: n }, () => ({ type: 'empty' })) });
+    else { const blk = P.blocks[bi], cells = blk.cells.slice(0, n); while (cells.length < n) cells.push({ type: 'empty' }); const lost = blk.cells.slice(n).filter(c => c.type !== 'empty').length; if (lost && !confirm(`The new grid has fewer columns, so ${lost} column(s) with content will be removed. Continue?`)) return; blk.layout = k; blk.cells = cells; }
+    m.remove(); changed(true);
+  });
+}
+function linkDialog() {
+  const sel = getSelection(); if (!S.focusRte || !sel.rangeCount) return toast('Select some text first, then add the link.', true);
+  const range = sel.getRangeAt(0).cloneRange();
+  const m = modal(`<h3>Add a link</h3><label class="f">Web address<input class="inp" id="lnk" placeholder="https://heritageautocare.co.uk/services/ceramic-coating"></label><p style="font-size:13px">Links to other websites open in a new tab.</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-x>Cancel</button><button type="button" class="btn red" data-ok>Add link</button></div>`);
+  m.addEventListener('click', ev => {
+    if (ev.target.closest('[data-x]')) return m.remove();
+    if (!ev.target.closest('[data-ok]')) return;
+    let u = $('#lnk', m).value.trim(); if (!u) return;
+    if (!/^(https?:|mailto:|tel:|\/|#)/i.test(u)) u = 'https://' + u;
+    m.remove(); S.focusRte.focus(); const s = getSelection(); s.removeAllRanges(); s.addRange(range);
+    if (range.collapsed) exec('insertHTML', `<a href="${escH(u)}">${escH(u)}</a>`); else exec('createLink', u);
+  });
+}
+function githubDialog() {
+  const m = modal(`<h3>Connect to GitHub</h3>
+    <p>Publishing puts the post straight on the website, so it needs a GitHub key that only works for the website. It is saved in this browser only.</p>
+    <ol><li>On GitHub, open <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong> and choose <strong>Generate new token</strong>.</li>
+    <li>Resource owner: <strong>${CFG.owner}</strong>. Repository access: <strong>Only select repositories → ${CFG.repo}</strong>.</li>
+    <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong>. Generate it and copy it.</li></ol>
+    <label class="f">GitHub token<input class="inp" id="tok" type="password" autocomplete="off" placeholder="github_pat_…" value="${escH(GH.token())}"></label>
+    <p class="err" id="tokMsg" style="color:var(--red2)"></p>
+    <div class="row" style="justify-content:flex-end">${GH.token() ? '<button type="button" class="btn" data-forget>Forget token</button>' : ''}<button type="button" class="btn" data-x>Close</button><button type="button" class="btn red" data-save>Test and save</button></div>`);
+  m.addEventListener('click', async ev => {
+    if (ev.target.closest('[data-x]')) return m.remove();
+    if (ev.target.closest('[data-forget]')) { localStorage.removeItem('hac-gh-token'); ghStatus(); m.remove(); return toast('Token removed from this browser.'); }
+    if (!ev.target.closest('[data-save]')) return;
+    const t = $('#tok', m).value.trim(); if (!t) return;
+    const old = GH.token(); localStorage.setItem('hac-gh-token', t); $('#tokMsg', m).textContent = 'Checking…';
+    try { const ok = await GH.check(); if (!ok) throw new Error('This token can read the website but not change it. Give it Contents: Read and write.'); ghStatus(); m.remove(); toast('Connected. Publishing will put posts straight on the website.'); }
+    catch (err) { if (old) localStorage.setItem('hac-gh-token', old); else localStorage.removeItem('hac-gh-token'); $('#tokMsg', m).textContent = err.status === 401 ? 'GitHub did not accept this token.' : err.message; }
+  });
+}
+
+/* ---------- open a published post for editing ---------- */
+async function openLive(slug) {
+  const d = S.drafts.find(x => x.slug === slug && x.published); if (d) { S.post = d; return editView(); }
+  try { const t = await readSite(`hac-studio/posts/${slug}.json`); if (!t) throw new Error('The editable copy of this post was not found.'); S.post = JSON.parse(t); S.post.id = uid(); S.post.published = true; S.post.updated = Date.now(); await DB.put(cloneForDB(S.post)); editView(); }
+  catch (e) { toast(e.message, true); }
+}
+
+/* ================= build the files ================= */
+const rel = p => '../' + String(p).replace(/^\//, '');
+async function getTemplate() { if (!S.tpl) { const t = await readSite('hac-studio/template.json'); if (!t) throw new Error('The post template is missing from the website.'); S.tpl = JSON.parse(t); } return S.tpl; }
+function check(P) {
+  syncText(); const errs = [];
+  if (!P.title.trim()) errs.push('Write a title.');
+  if (!P.category.trim()) errs.push('Add a category (the small red label above the title).');
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(P.slug)) errs.push('The web address can only use lowercase letters, numbers and dashes.');
+  if (!P.published && S.posts.some(x => x.slug === P.slug)) errs.push('Another post already uses this web address.');
+  if (['index', 'post'].includes(P.slug)) errs.push('Choose a different web address.');
+  if (!P.header.img) errs.push('Add a header image.'); else if (!P.header.alt.trim()) errs.push('Describe the header image.');
+  if (!P.metaTitle.trim()) errs.push('Write a search title.');
+  if (!P.metaDesc.trim()) errs.push('Write a search description.');
+  let any = false;
+  P.blocks.forEach((b, bi) => b.cells.forEach((c, ci) => { if (c.type === 'text' && (c.html || '').replace(/<[^>]+>/g, '').trim()) any = true; if (c.type === 'image') { if (!c.img) errs.push(`Block ${bi + 1}, column ${ci + 1}: choose a picture or remove it.`); else if (!(c.alt || '').trim()) errs.push(`Block ${bi + 1}, column ${ci + 1}: describe the picture.`); any = true; } }));
+  if (!any) errs.push('The post has no content yet.');
+  return errs;
+}
+function cardFrom(tpl, e, dark) {
+  const big = e.image, small = e.imageSmall || e.image;
+  const v = { SLUG: escP(e.slug), HREF: escP(e.slug), CARD_TITLE: escP(e.cardTitle || e.title), CATEGORY: escP(e.category), MINS: String(e.mins), EXCERPT: escP(e.excerpt),
+    SRC: escP(rel(big)), SRCSET: escP(`${rel(small)} 800w, ${rel(big)} ${e.w}w`), W: String(e.w), H: String(e.h), ALT: escP(e.alt), DATE_ISO: escP(e.date), DATE_TXT: escP(fmtDate(e.date)) };
+  return (dark ? tpl.cardDark : tpl.cardLight).replace(/@@([A-Z_]+)@@/g, (m, k) => (k in v ? v[k] : m));
+}
+const jsonForScript = o => { let j = JSON.stringify(o).replace(/<\//g, '<\\/'); while (j.includes('}}') || j.includes('{{')) j = j.replace(/\}\}/g, '} }').replace(/\{\{/g, '{ {'); return j; };
+// mode 'preview': images use in-browser addresses; 'publish': images get their website paths
+async function buildAll(P, mode) {
+  const tpl = await getTemplate(); syncText();
+  const slug = P.slug, dir = `assets/blog/${slug}`, files = [], url = `${CFG.site}/blog/${slug}`;
+  const src = (img, name) => { if (img.blob) { const path = `${dir}/${name}.${img.ext}`; if (mode === 'publish') files.push({ path, blob: img.blob }); return mode === 'preview' ? imgURL(img) : '/' + path; } return img.src; };
+  // header images
+  const H = P.header.img;
+  const hBig = src(H, 'header-' + H.id), hSmall = H.small ? src(H.small, 'header-' + H.id + '-800') : (H.smallSrc || hBig), og = H.og ? src(H.og, 'share-' + H.id) : (H.ogSrc || hBig);
+  const pv = s => mode === 'preview' && /^(blob:|https?:)/.test(s) ? s : rel(s);
+  let words = (P.title.match(/\S+/g) || []).length;
+  const blocks = P.blocks.map((b) => {
+    const L = LAYOUTS[b.layout];
+    const cells = b.cells.map((c, ci) => {
+      const st = `flex:${L.parts[ci]} 1 ${L.basis === 100 ? '100%' : L.basis + 'px'}; min-width:0; display:flex; flex-direction:column; gap:18px;`;
+      if (c.type === 'text') { const r = toSite(c.html || ''); words += r.words; if (!r.html) return ''; const narrow = b.layout === '1' ? ' width:100%; max-width:740px; margin:0 auto;' : ''; return `<div style="${st}${narrow}">${r.html}</div>`; }
+      if (c.type === 'image' && c.img) {
+        const s = src(c.img, 'img-' + c.img.id), shape = c.shape || '';
+        const box = shape ? `aspect-ratio:${shape}; ` : '';
+        return `<figure style="${st} margin:0;"><div style="${box}border-radius:16px; overflow:hidden; background:#F7F7F8;"><img src="${escP(pv(s))}" width="${c.img.w}" height="${c.img.h}" alt="${escP(c.alt)}" loading="lazy" decoding="async" style="display:block; width:100%; height:${shape ? '100%' : 'auto'};${shape ? ' object-fit:cover;' : ''}"></div>${c.caption ? `<figcaption style="margin:0; font-family:Inter, sans-serif; font-size:14px; line-height:1.5; color:#6B7280;">${escP(c.caption)}</figcaption>` : ''}</figure>`;
+      }
+      return '';
+    }).filter(Boolean).join('');
+    if (!cells) return '';
+    const panel = b.panel ? ' padding:clamp(24px, 3vw, 40px); background:#F7F7F8; border-radius:20px;' : '';
+    return `<div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:clamp(20px, 3vw, 40px);${panel}">${cells}</div>`;
+  }).filter(Boolean).join('\n        ');
+  const mins = Math.max(1, Math.round(words / 200));
+  const S2 = tpl.styles;
+  const cta = P.cta.on ? `<aside aria-label="Get a quote" style="width:100%; max-width:740px; margin:16px auto 0; display:flex; flex-direction:column; gap:20px; padding:clamp(28px, 4vw, 44px); border-radius:20px; background:#0D0D0D; color:#F5F5F5;"><p style="${S2.LABEL.replace('{c}', '#FFFFFF')}">${S2.LABAR}Heritage Auto Care, Glasgow</p><p style="margin:0; font-family:Inter, sans-serif; font-size:18px; line-height:1.7; color:rgba(255,255,255,0.8); text-wrap:pretty;">${escP(P.cta.text)}</p><div style="display:flex; flex-wrap:wrap; gap:12px; padding-top:4px;"><a href="#quote" style="${S2.BTN_RED}" ${S2.BTN_RED_H}>${escP(P.cta.button || 'Get a free quote')}</a><a href="tel:+447783518205" style="${S2.BTN_LINE}" ${S2.BTN_LINE_H}>Call 07783 518 205</a></div></aside>` : '';
+  const figure = `<figure data-intro="" style="margin:0; border-radius:20px; overflow:hidden; background:#0D0D0D;"><img src="${escP(pv(hBig))}" srcset="${escP(pv(hSmall))} 800w, ${escP(pv(hBig))} ${H.w}w" sizes="(min-width: 1120px) 1040px, 100vw" width="${H.w}" height="${H.h}" alt="${escP(P.header.alt)}" fetchpriority="high" decoding="async" style="display:block; width:100%; height:auto;"></figure>`;
+  // registry entry for this post
+  const entry = { slug, title: P.title.trim(), cardTitle: (P.cardTitle || '').trim() || P.title.trim(), excerpt: (P.excerpt || '').trim() || P.metaDesc.trim(), metaTitle: P.metaTitle.trim(), category: P.category.trim(), date: P.date, mins, image: hBig, imageSmall: hSmall, w: H.w, h: H.h, alt: P.header.alt.trim(), studio: true };
+  const regText = await readSite('hac-studio/posts.json'); const reg = regText ? JSON.parse(regText) : { version: 1, posts: [] };
+  const others = reg.posts.filter(x => x.slug !== slug).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 2);
+  const more = others.map(o => cardFrom(tpl, o, true)).join('\n          ');
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'BlogPosting', '@id': url + '#article', headline: P.title.trim(), description: P.metaDesc.trim(), url, image: [CFG.site + '/' + og.replace(/^\//, ''), CFG.site + '/' + hBig.replace(/^\//, '')], datePublished: P.date, dateModified: todayISO() > P.date ? todayISO() : P.date, inLanguage: 'en-GB', wordCount: words,
+      author: { '@type': 'Organization', name: 'Heritage Auto Care', url: CFG.site + '/' }, publisher: { '@type': 'Organization', name: 'Heritage Auto Care', url: CFG.site + '/', logo: { '@type': 'ImageObject', url: CFG.site + '/assets/logo-heritage.webp' } }, mainEntityOfPage: url },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: CFG.site + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: CFG.site + '/blog/' }, { '@type': 'ListItem', position: 3, name: P.title.trim(), item: url }] }] };
+  let page = tpl.page;
+  const rep = (k, v) => { page = page.split(k).join(v); };
+  rep('%%META_TITLE%%', escP(P.metaTitle.trim())); rep('%%META_DESC%%', escP(P.metaDesc.trim())); rep('%%URL%%', escP(url));
+  rep('%%OG_URL%%', escP(mode === 'preview' ? CFG.site + '/assets/og-image.jpg' : CFG.site + '/' + og.replace(/^\//, '')));
+  rep('%%JSONLD%%', jsonForScript(ld)); rep('%%DATE_ISO%%', escP(P.date)); rep('%%DATE_TXT%%', escP(fmtDate(P.date)));
+  rep('%%CATEGORY%%', escP(P.category.trim())); rep('%%H1%%', escP(P.title.trim())); rep('%%MINS%%', String(mins));
+  rep('%%HEADER_FIGURE%%', figure); rep('%%BLOCKS%%', blocks); rep('%%CTA%%', cta); rep('%%MORE_CARDS%%', more);
+  if (others.length) { rep('%%MORE_START%%', ''); rep('%%MORE_END%%', ''); } else page = page.replace(/%%MORE_START%%[\s\S]*%%MORE_END%%/, '');
+  if (/%%[A-Z0-9_]+%%/.test(page)) throw new Error('The post template has an unknown part: ' + page.match(/%%[A-Z0-9_]+%%/)[0]);
+  if (mode === 'preview') return { page };
+  files.push({ path: `blog/${slug}.html`, text: page });
+  // blog page: add or replace this post's card, and its structured data
+  let index = await readSite('blog/index.html'); if (!index) throw new Error('Could not read the blog page.');
+  const card = cardFrom(tpl, entry, false);
+  const existing = new RegExp(`<article data-post="${slug.replace(/[-]/g, '\\-')}"[\\s\\S]*?</article>`);
+  if (existing.test(index)) index = index.replace(existing, () => card);
+  else { const g = index.match(/<div data-posts-grid=""[^>]*>/); if (!g) throw new Error('The blog page is missing its posts grid.'); index = index.replace(g[0], () => g[0] + '\n          ' + card); }
+  index = index.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (m, j) => { try { const o = JSON.parse(j.replace(/<\\\//g, '</')); o.blogPost = (o.blogPost || []).filter(x => x.url !== url); o.blogPost.unshift({ '@type': 'BlogPosting', headline: entry.title, url, datePublished: P.date, image: CFG.site + '/' + og.replace(/^\//, '') }); return `<script type="application/ld+json">${jsonForScript(o)}<\/script>`; } catch (e) { return m; } });
+  files.push({ path: 'blog/index.html', text: index });
+  // sitemap and llms.txt
+  let sm = await readSite('sitemap.xml'); if (sm && !sm.includes(`<loc>${url}</loc>`)) { sm = sm.replace('</urlset>', () => `  <url><loc>${url}</loc></url>\n</urlset>`); files.push({ path: 'sitemap.xml', text: sm }); }
+  let ll = await readSite('llms.txt'); if (ll) { const line = `- [${entry.metaTitle}](${url}): ${P.metaDesc.trim().replace(/\.$/, '')}`; const lines = ll.split('\n').filter(l => !l.includes(`](${url})`)); let i = lines.indexOf('## Blog'); if (i < 0) { const k = lines.indexOf('## More'); i = k < 0 ? lines.length : k; lines.splice(i, 0, '## Blog'); } lines.splice(i + 1, 0, line); const nl = lines.join('\n'); if (nl !== ll) files.push({ path: 'llms.txt', text: nl }); }
+  // studio data: registry + editable copy
+  reg.posts = reg.posts.filter(x => x.slug !== slug); reg.posts.unshift(entry);
+  files.push({ path: 'hac-studio/posts.json', text: JSON.stringify(reg, null, 1) });
+  const copy = structuredClone(P); delete copy.id;
+  copy.header.img = { src: hBig, w: H.w, h: H.h, smallSrc: hSmall, ogSrc: og };
+  copy.blocks.forEach((b, bi) => b.cells.forEach((c, ci) => { if (c.type === 'image' && c.img) { const o = P.blocks[bi].cells[ci].img; c.img = o.blob ? { src: `/${dir}/img-${o.id}.${o.ext}`, w: o.w, h: o.h, id: o.id } : o; } }));
+  copy.published = true;
+  files.push({ path: `hac-studio/posts/${slug}.json`, text: JSON.stringify(copy, null, 1) });
+  return { files, url, entry };
+}
+
+/* ---------- preview / download / publish ---------- */
+async function preview() {
+  const P = S.post; syncText();
+  if (!P.header.img) return toast('Add a header image to preview the post.', true);
+  try {
+    const slug = P.slug || 'preview'; const keep = P.slug; P.slug = slug;
+    const { page } = await buildAll(P, 'preview'); P.slug = keep;
+    const html = page.replace('<head>', `<head>\n<base href="${siteRoot()}blog/">`);
+    const w = document.createElement('div'); w.className = 'prev'; w.innerHTML = `<div class="pb"><strong>Preview</strong><button class="btn sm ghost" data-pw="desk">Desktop</button><button class="btn sm ghost" data-pw="phone">Phone</button><button class="btn sm red" data-pw="close">Close preview</button></div><div class="stage"><iframe title="Post preview"></iframe></div>`;
+    document.body.appendChild(w); w.querySelector('iframe').srcdoc = html;
+    w.addEventListener('click', ev => { const b = ev.target.closest('[data-pw]'); if (!b) return; if (b.dataset.pw === 'close') w.remove(); else w.classList.toggle('phone', b.dataset.pw === 'phone'); });
+  } catch (e) { toast(e.message, true); }
+}
+async function download() {
+  const P = S.post; const errs = check(P); if (errs.length) return problems(errs);
+  try {
+    const { files } = await buildAll(P, 'publish');
+    const blob = await makeZip(files);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `heritage-blog-${P.slug}.zip`; document.body.appendChild(a); a.click(); a.remove();
+    toast(`Downloaded ${files.length} files. Upload them to the root of the ${CFG.repo} repository, keeping the folders.`);
+  } catch (e) { toast(e.message, true); }
+}
+function problems(errs) { modal(`<h3>Before publishing</h3><ol>${errs.map(x => `<li>${escH(x)}</li>`).join('')}</ol><div class="row" style="justify-content:flex-end"><button type="button" class="btn red" onclick="this.closest('.modal').remove()">OK</button></div>`); }
+async function publish() {
+  const P = S.post; const errs = check(P); if (errs.length) return problems(errs);
+  if (!GH.token()) return githubDialog();
+  const m = modal(`<h3>${P.published ? 'Updating' : 'Publishing'} the post</h3><div class="progress"><span id="pStep">Preparing…</span></div>`);
+  const step = t => { const el = $('#pStep', m); if (el) el.textContent = t; };
+  try {
+    S.posts = JSON.parse((await GH.readText('hac-studio/posts.json')) || '{"posts":[]}').posts;
+    if (!P.published && S.posts.some(x => x.slug === P.slug)) throw new Error('Another post already uses this web address.');
+    step('Building the page…');
+    const { files, url } = await buildAll(P, 'publish');
+    await GH.commit(files, `Blog: ${P.published ? 'update' : 'publish'} "${P.title.trim()}"`, step);
+    // the draft now matches the website
+    await DB.del(P.id); S.post = null;
+    m.querySelector('.box').innerHTML = `<h3>Done</h3><p>The post is saved on the website. GitHub usually takes a minute or two to show it at:</p><p><a href="${escH(url)}" target="_blank" rel="noopener">${escH(url)}</a></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn red" data-done>Back to all posts</button></div>`;
+    m.addEventListener('click', ev => { if (ev.target.closest('[data-done]')) { m.remove(); listView(); } });
+  } catch (e) {
+    const box = m.querySelector('.box'); box.innerHTML = `<h3>Not published</h3><p>${escH(e.status === 409 || e.status === 422 ? 'Someone changed the website at the same moment. Nothing was changed: press Publish again.' : e.status === 401 ? 'GitHub did not accept the saved token. Connect again with a new token.' : e.message)}</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn red" onclick="this.closest('.modal').remove()">OK</button></div>`;
+  }
+}
+
+/* ---------- tiny zip writer (no compression) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+async function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  for (const f of files) {
+    const data = f.blob ? new Uint8Array(await f.blob.arrayBuffer()) : enc.encode(f.text), name = enc.encode(f.path), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(c, name); off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((n, x) => n + (x.byteLength || x.length), 0);
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], { type: 'application/zip' });
+}
+
+document.execCommand('defaultParagraphSeparator', false, 'p');
+start();
+</script>
+</body>
+</html>
