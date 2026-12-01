@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "posts": [
+  {
+   "slug": "ceramic-coating-worth-it-scotland",
+   "title": "Is Ceramic Coating Worth It in Scotland’s Harsh Weather?",
+   "cardTitle": "Is Ceramic Coating Worth It in Scotland?",
+   "excerpt": "Is ceramic coating worth it in Scotland? See how rain, sleet and road grit damage car paint in Glasgow, where a coating pays off and where it doesn’t.",
+   "metaTitle": "Is Ceramic Coating Worth It in Scotland? | Expert Guide",
+   "category": "Ceramic coating",
+   "date": "2026-11-24",
+   "mins": 7,
+   "image": "/assets/blog-ceramic-coating-scotland-1200.webp",
+   "imageSmall": "/assets/blog-ceramic-coating-scotland-800.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Gloved hand wiping a wet, beaded black car bonnet with a microfibre cloth, with the headline Scottish Weather vs Your Car’s Paint",
+   "studio": false
+  },
+  {
+   "slug": "paint-protection-film-ppf-glasgow",
+   "title": "What Is Paint Protection Film (PPF) and How Does It Stop Stone Chips?",
+   "cardTitle": "What Is Paint Protection Film (PPF)?",
+   "excerpt": "What is paint protection film? Learn how PPF stops stone chips, how self-healing works, what it costs in Glasgow and how it compares with ceramic coating.",
+   "metaTitle": "What Is Paint Protection Film (PPF)? | Complete Guide",
+   "category": "Paint protection film",
+   "date": "2026-11-24",
+   "mins": 6,
+   "image": "/assets/blog-ppf-stone-chips-1600.webp",
+   "imageSmall": "/assets/blog-ppf-stone-chips-800.webp",
+   "w": 1600,
+   "h": 837,
+   "alt": "Installer smoothing clear paint protection film onto a car panel, with the headline Stone Chips vs. Your Car’s Paint",
+   "studio": false
+  }
+ ]
+}
