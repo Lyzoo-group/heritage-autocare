@@ -2,6 +2,22 @@
  "version": 1,
  "posts": [
   {
+   "slug": "car-detailing-vs-valeting",
+   "title": "Car Detailing vs Valeting: What Is the Difference?",
+   "cardTitle": "Car Detailing vs Valeting: What Is the Difference?",
+   "excerpt": "Many drivers think that detailing is just an expensive car wash. However, the two services are designed to solve different problems.\n\nCar valeting involves cleaning your car inside and out. Car detailing goes further, offering deeper decontamination",
+   "metaTitle": "Car Detailing vs Valeting in Glasgow: Full Comparison Guide",
+   "category": "Car Care Guides",
+   "date": "2026-12-01",
+   "mins": 8,
+   "image": "/assets/blog/car-detailing-vs-valeting/header-jswpeujw.webp",
+   "imageSmall": "/assets/blog/car-detailing-vs-valeting/header-jswpeujw-800.webp",
+   "w": 1200,
+   "h": 630,
+   "alt": "Car Detailing vs Valeting",
+   "studio": true
+  },
+  {
    "slug": "what-is-paint-correction-and-how-does-it-remove-swirl-marks",
    "title": "What Is Paint Correction and How Does It Remove Swirl Marks?",
    "cardTitle": "What Is Paint Correction and How Does It Remove Swirl Marks?",
@@ -15,22 +31,6 @@
    "w": 1200,
    "h": 800,
    "alt": "Remove Swirl Marks",
-   "studio": true
-  },
-  {
-   "slug": "car-detailing-vs-valeting",
-   "title": "Car Detailing vs Valeting: What Is the Difference?",
-   "cardTitle": "heritageautocare",
-   "excerpt": "Compare car detailing vs valeting in the UK. Learn the differences in cleaning depth, paint correction, ceramic coating, time, and Glasgow prices",
-   "metaTitle": "Car Detailing vs Valeting in Glasgow: Full Comparison Guide",
-   "category": "Car Care Guides",
-   "date": "2026-12-01",
-   "mins": 8,
-   "image": "/assets/blog/car-detailing-vs-valeting/header-jswpeujw.webp",
-   "imageSmall": "/assets/blog/car-detailing-vs-valeting/header-jswpeujw-800.webp",
-   "w": 1200,
-   "h": 630,
-   "alt": "Car Detailing vs Valeting",
    "studio": true
   },
   {
