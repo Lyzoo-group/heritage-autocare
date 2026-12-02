@@ -29,6 +29,7 @@ a.btn{color:var(--ink);text-decoration:none}
 .btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}.btn.ghost:hover{border-color:#fff}
 .btn.sm{height:34px;padding:0 12px;font-size:12px}
+.btn.danger{color:var(--red2);border-color:#FCA5A5}.btn.danger:hover{border-color:var(--red2);background:#FFF5F5}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .icon{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;line-height:1}
 .icon:hover{border-color:var(--ink)}
@@ -129,7 +130,11 @@ h2.t{margin:0;font-family:var(--f);font-weight:700;font-size:30px;letter-spacing
 .box{width:min(640px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:18px;background:#fff}
 .box h3{margin:0;font-family:var(--f);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
 .box p,.box li{margin:0;color:#374151;line-height:1.6;font-size:15px}
-.box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.box ol,.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.delpost{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.delpost .th{width:96px;aspect-ratio:3/2;border-radius:8px;background:#111 center/cover no-repeat}
+.delpost strong{display:block;font-family:var(--f);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
+.delpost span{font-size:13px;color:var(--muted)}
 .lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .lay{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
 .lay:hover,.lay.on{border-color:var(--red);background:#FFF5F5}
@@ -232,16 +237,22 @@ const GH = {
     if (!r.ok) throw new Error(`Could not read ${path} from GitHub (${r.status})`);
     return r.text();
   },
-  // one commit with every file: [{path, text}|{path, blob}]
+  // the files in a folder on GitHub ([] when the folder does not exist)
+  async list(dir) {
+    try { const r = await GH.api(`/repos/${CFG.owner}/${CFG.repo}/contents/${dir.split('/').map(encodeURIComponent).join('/')}?ref=${CFG.branch}`, { cache: 'no-store' }); return Array.isArray(r) ? r : []; }
+    catch (e) { if (e.status === 404) return []; throw e; }
+  },
+  // one commit with every change: [{path, text}|{path, blob}|{path, delete: true}]
   async commit(files, message, onStep) {
     const base = `/repos/${CFG.owner}/${CFG.repo}`;
     onStep && onStep('Reading the latest version of the site…');
     const ref = await GH.api(`${base}/git/ref/heads/${CFG.branch}`);
     const head = ref.object.sha;
     const commit = await GH.api(`${base}/git/commits/${head}`);
-    const tree = [];
-    for (const [i, f] of files.entries()) {
-      onStep && onStep(`Uploading ${i + 1} of ${files.length}: ${f.path}`);
+    const tree = [], up = files.filter(f => !f.delete);
+    for (const f of files) if (f.delete) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+    for (const [i, f] of up.entries()) {
+      onStep && onStep(`Uploading ${i + 1} of ${up.length}: ${f.path}`);
       const content = f.blob ? await blobToB64(f.blob) : b64utf8(f.text);
       const b = await GH.api(`${base}/git/blobs`, { method: 'POST', body: JSON.stringify({ content, encoding: 'base64' }) });
       tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
@@ -461,7 +472,7 @@ async function listView() {
     <h3 style="margin:32px 0 0;font-family:var(--f);letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--muted)">On the website</h3>
     <div class="list">${live.length ? live.map(p => `<div class="item"><div class="th" ${thumb(p.imageSmall || p.image)}></div>
       <div><h3>${escH(p.cardTitle || p.title)}</h3><p><span class="tag">Live</span> · ${escH(fmtDate(p.date))} · /blog/${escH(p.slug)}${p.studio ? '' : ' · <span class="tag h">built by hand</span>'}</p></div>
-      <div class="row"><a class="btn sm" href="${escH(sitePath('blog/' + p.slug))}" target="_blank" rel="noopener">View</a>${p.studio ? `<button class="btn sm" data-act="edit-live" data-slug="${escH(p.slug)}">Edit</button>` : ''}</div></div>`).join('') : '<div class="empty">No posts yet.</div>'}</div>
+      <div class="row"><a class="btn sm" href="${escH(sitePath('blog/' + p.slug))}" target="_blank" rel="noopener">View</a>${p.studio ? `<button class="btn sm" data-act="edit-live" data-slug="${escH(p.slug)}">Edit</button><button class="btn sm danger" data-act="del-live" data-slug="${escH(p.slug)}">Delete</button>` : ''}</div></div>`).join('') : '<div class="empty">No posts yet.</div>'}</div>
   </main>`;
 }
 
@@ -475,6 +486,7 @@ function editView() {
     <span class="status" id="saveStatus">Saved in this browser</span>
     <button class="btn sm" data-act="preview">Preview</button>
     <button class="btn sm" data-act="download">Download files</button>
+    ${P.published ? `<button class="btn sm danger" data-act="del-live" data-slug="${escH(P.slug)}">Delete post</button>` : ''}
     <button class="btn sm red" data-act="publish">${P.published ? 'Update on website' : 'Publish'}</button>
   </div>
   <div class="ed">
@@ -654,6 +666,7 @@ async function useImage(file, target) {
   try {
     toast('Preparing the picture…');
     const img = await processImage(file, target.kind === 'header');
+    $$('.toast').forEach(x => x.remove());
     if (target.kind === 'header') { S.post.header.img = img; changed(); editView(); }
     else { const c = S.post.blocks[target.b].cells[target.c]; c.type = 'image'; c.img = img; changed(true); }
   } catch (err) { toast(err.message, true); }
@@ -683,8 +696,9 @@ document.addEventListener('click', async (e) => {
     case 'go-list': if (P) await saveDraft(); listView(); break;
     case 'new': S.post = newPost(); await DB.put(cloneForDB(S.post)); editView(); break;
     case 'open-draft': S.post = S.drafts.find(d => d.id === a.dataset.id); editView(); break;
-    case 'del-draft': if (confirm('Delete this draft from this browser? Posts already on the website are not affected.')) { await DB.del(a.dataset.id); listView(); } break;
+    case 'del-draft': if (await ask('Delete this draft?', '<p>This deletes the draft from this browser. Posts already on the website are not affected.</p>', 'Yes, delete draft')) { await DB.del(a.dataset.id); listView(); } break;
     case 'edit-live': await openLive(a.dataset.slug); break;
+    case 'del-live': await confirmDelete(a.dataset.slug); break;
     case 'pick-header': pickTarget = { kind: 'header' }; $('#filePick').click(); break;
     case 'rm-header': P.header.img = null; changed(); editView(); break;
     case 'pick-cell': pickTarget = { kind: 'cell', b: bi, c: ci }; $('#filePick').click(); break;
@@ -705,6 +719,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m 
 
 /* ---------- dialogs ---------- */
 function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`; m.addEventListener('click', ev => { if (ev.target === m) m.remove(); }); document.body.appendChild(m); const f = m.querySelector('input,button,select'); f && f.focus(); return m; }
+// a yes / cancel question in the studio's own style; resolves true only for yes
+function ask(title, body, yes) {
+  return new Promise(res => {
+    const m = modal(`<h3 id="askT">${title}</h3>${body}<div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-no>Cancel</button><button type="button" class="btn red" data-yes>${yes}</button></div>`);
+    m.querySelector('.box').setAttribute('aria-labelledby', 'askT');
+    let open = true; const done = v => { if (!open) return; open = false; m.remove(); res(v); };
+    m.addEventListener('click', ev => { if (ev.target === m || ev.target.closest('[data-no]')) done(false); else if (ev.target.closest('[data-yes]')) done(true); });
+    new MutationObserver((r, o) => { if (!m.isConnected) { o.disconnect(); done(false); } }).observe(document.body, { childList: true });
+  });
+}
 function layoutDialog(bi) {
   const cur = bi == null ? null : S.post.blocks[bi].layout;
   const m = modal(`<h3>${bi == null ? 'Add a block' : 'Change the grid'}</h3><p>Choose how the block is split. On phones the columns stack one under another.</p>
@@ -854,6 +878,79 @@ async function buildAll(P, mode) {
   copy.published = true;
   files.push({ path: `hac-studio/posts/${slug}.json`, text: JSON.stringify(copy, null, 1) });
   return { files, url, entry };
+}
+
+/* ---------- delete a post from the website ---------- */
+const reEsc = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+async function confirmDelete(slug) {
+  if (!GH.token()) { toast('Connect to GitHub first, then delete the post.'); return githubDialog(); }
+  const p = S.posts.find(x => x.slug === slug) || (S.post && S.post.slug === slug ? { title: S.post.title, slug } : { title: slug, slug });
+  const th = p.imageSmall || p.image ? sitePath(p.imageSmall || p.image) : (S.post && S.post.header && S.post.header.img ? imgURL(S.post.header.img) : '');
+  const ok = await ask('Delete this post?', `
+    <div class="delpost"><div class="th" ${th ? `style="background-image:url('${escH(th)}')"` : ''}></div><div><strong>${escH(p.cardTitle || p.title || 'Untitled post')}</strong><span>heritageautocare.co.uk/blog/${escH(slug)}</span></div></div>
+    <p>Are you sure you want to delete this post? It will be taken off the website, together with:</p>
+    <ul><li>its pictures</li><li>its card on the blog page (and under "More from the blog" on other posts)</li><li>its entries in the sitemap and llms.txt</li><li>any unsaved changes to it in this browser</li></ul>
+    <p><strong>This cannot be undone from the studio.</strong></p>`, 'Yes, delete post');
+  if (ok) await deletePost(slug);
+}
+// rebuild the "More from the blog" cards of a post page from the registry (or drop the section when nothing is left)
+function refreshMore(page, self, reg, tpl) {
+  const sec = page.match(/\n?[ \t]*<section id="more"[\s\S]*?<\/section>/); if (!sec) return page;
+  const others = reg.posts.filter(x => x.slug !== self).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 2);
+  if (!others.length) return page.replace(sec[0], () => '');
+  const s = sec[0], a = s.indexOf('<article'), b = s.lastIndexOf('</article>');
+  if (a < 0 || b < a) return page;
+  const cards = others.map(o => cardFrom(tpl, o, true)).join('\n          ');
+  return page.replace(s, () => s.slice(0, a) + cards + s.slice(b + '</article>'.length));
+}
+async function deletePost(slug) {
+  const m = modal(`<h3>Deleting the post</h3><div class="progress"><span id="pStep">Preparing…</span></div>`);
+  const step = t => { const el = $('#pStep', m); if (el) el.textContent = t; };
+  const url = `${CFG.site}/blog/${slug}`;
+  try {
+    step('Reading the latest version of the site…');
+    const reg = JSON.parse((await GH.readText('hac-studio/posts.json')) || '{"version":1,"posts":[]}');
+    const entry = reg.posts.find(x => x.slug === slug);
+    if (!entry) { const e = new Error('This post is not on the website any more.'); e.gone = true; throw e; }
+    if (!entry.studio) throw new Error('This post was built by hand, so it can’t be deleted from the studio.');
+    reg.posts = reg.posts.filter(x => x.slug !== slug);
+    const files = [], del = path => files.push({ path, delete: true });
+    // the page, its editable copy and its pictures (only files that are really there)
+    const [blogDir, copyDir, imgDir] = await Promise.all([GH.list('blog'), GH.list('hac-studio/posts'), GH.list(`assets/blog/${slug}`)]);
+    if (blogDir.some(f => f.path === `blog/${slug}.html`)) del(`blog/${slug}.html`);
+    if (copyDir.some(f => f.path === `hac-studio/posts/${slug}.json`)) del(`hac-studio/posts/${slug}.json`);
+    imgDir.filter(f => f.type === 'file').forEach(f => del(f.path));
+    // blog page: its card and its structured data
+    const index = await GH.readText('blog/index.html');
+    if (index) {
+      let n = index.replace(new RegExp(`\\s*<article data-post="${reEsc(slug)}"[\\s\\S]*?</article>`), () => '');
+      n = n.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (mm, j) => { try { const o = JSON.parse(j.replace(/<\\\//g, '</')); if (!Array.isArray(o.blogPost) || !o.blogPost.some(x => x.url === url)) return mm; o.blogPost = o.blogPost.filter(x => x.url !== url); return `<script type="application/ld+json">${jsonForScript(o)}<\/script>`; } catch (e) { return mm; } });
+      if (n !== index) files.push({ path: 'blog/index.html', text: n });
+    }
+    // sitemap and llms.txt
+    const sm = await GH.readText('sitemap.xml');
+    if (sm) { const n = sm.replace(new RegExp(`[ \\t]*<url>\\s*<loc>${reEsc(url)}</loc>[\\s\\S]*?</url>[ \\t]*\\r?\\n?`), () => ''); if (n !== sm) files.push({ path: 'sitemap.xml', text: n }); }
+    const ll = await GH.readText('llms.txt');
+    if (ll) { const n = ll.split('\n').filter(l => !l.includes(`](${url})`)).join('\n'); if (n !== ll) files.push({ path: 'llms.txt', text: n }); }
+    // other studio posts that show this one under "More from the blog"
+    step('Checking the other posts…');
+    const tpl = await getTemplate();
+    const pages = await Promise.all(reg.posts.filter(o => o.studio && blogDir.some(f => f.path === `blog/${o.slug}.html`)).map(async o => [o.slug, await GH.readText(`blog/${o.slug}.html`)]));
+    for (const [os, pg] of pages) { if (!pg || !pg.includes(`data-post="${slug}"`)) continue; const n = refreshMore(pg, os, reg, tpl); if (n !== pg) files.push({ path: `blog/${os}.html`, text: n }); }
+    files.push({ path: 'hac-studio/posts.json', text: JSON.stringify(reg, null, 1) });
+    await GH.commit(files, `Blog: delete "${entry.title}"`, step);
+    // forget this post's drafts in this browser
+    S.post = null; clearTimeout(S.saveT);
+    for (const d of await DB.all()) if (d.slug === slug && d.published) await DB.del(d.id);
+    listView();
+    m.querySelector('.box').innerHTML = `<h3>Post deleted</h3><p>“${escH(entry.title)}” has been taken off the website. GitHub usually takes a minute or two to update the live site.</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn red" data-done>Back to all posts</button></div>`;
+    m.addEventListener('click', ev => { if (ev.target.closest('[data-done]')) m.remove(); });
+    m.querySelector('[data-done]').focus();
+  } catch (e) {
+    const msg = e.status === 409 || e.status === 422 ? 'Someone changed the website at the same moment. Nothing was deleted: please try again.' : e.status === 401 ? 'GitHub did not accept the saved token. Connect again with a new token.' : e.message;
+    m.querySelector('.box').innerHTML = `<h3>Not deleted</h3><p>${escH(msg)}</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn red" data-ok>OK</button></div>`;
+    m.addEventListener('click', ev => { if (ev.target.closest('[data-ok]')) { m.remove(); if (e.gone) listView(); } });
+  }
 }
 
 /* ---------- preview / download / publish ---------- */
