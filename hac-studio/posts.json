@@ -2,6 +2,22 @@
  "version": 1,
  "posts": [
   {
+   "slug": "test-test",
+   "title": "TEST",
+   "cardTitle": "TEST",
+   "excerpt": "IKJOKOKOKOKOK",
+   "metaTitle": "OKOKOOKOK",
+   "category": "TEST",
+   "date": "2026-12-01",
+   "mins": 1,
+   "image": "/assets/blog/test-test/header-ck5a7lrq.webp",
+   "imageSmall": "/assets/blog/test-test/header-ck5a7lrq-800.webp",
+   "w": 961,
+   "h": 1105,
+   "alt": "TEST",
+   "studio": true
+  },
+  {
    "slug": "ceramic-coating-worth-it-scotland",
    "title": "Is Ceramic Coating Worth It in Scotland’s Harsh Weather?",
    "cardTitle": "Is Ceramic Coating Worth It in Scotland?",
