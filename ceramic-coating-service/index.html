@@ -363,7 +363,7 @@ footer a.t{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--muted)
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Heritage Auto Care","url":"https://heritageautocare.co.uk/","telephone":"+447783518205","email":"contact@heritageautocare.co.uk","address":{"@type":"PostalAddress","streetAddress":"Unit 11, Enterprise Park, 147 Drakemire Dr","addressLocality":"Glasgow","postalCode":"G45 9EE","addressCountry":"GB"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"09:00","closes":"16:00"}],"makesOffer":{"@type":"Offer","name":"Ceramic Protection Package","price":"495","priceCurrency":"GBP"}}
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Heritage Auto Care","url":"https://heritageautocare.co.uk/","telephone":"+447783518205","email":"contact@heritageautocare.co.uk","address":{"@type":"PostalAddress","streetAddress":"Unit 11, Enterprise Park, 147 Drakemire Dr","addressLocality":"Glasgow","postalCode":"G45 9EE","addressCountry":"GB"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"}],"makesOffer":{"@type":"Offer","name":"Ceramic Protection Package","price":"495","priceCurrency":"GBP"}}
 </script>
 
 
@@ -429,12 +429,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <div class="fld full"><label for="q-info">Additional Info (optional)</label><textarea id="q-info" name="additionalInfo" rows="3" maxlength="3000" placeholder="Anything else you would like us to know?"></textarea></div>
         <div class="full"><button class="btn btn-red" type="submit" id="q-btn">Get my free quote</button></div>
         <p class="alert full" id="q-alert" role="alert">We couldn't send your request. Please <a href="https://wa.me/447783518205" target="_blank" rel="noopener">message us on WhatsApp</a> or call 07783 518 205.</p>
-        <p class="fine full">We reply Monday to Friday, 10am to 6pm, and Saturday, 9am to 4pm.</p>
+        <p class="fine full">We reply Monday to Friday, 10am to 6pm.</p>
       </form>
       <div class="sent" role="status" aria-live="polite">
         <i aria-hidden="true"></i>
         <h3 class="h3" style="color:#171717">Thanks, <span id="q-first">there</span>.</h3>
-        <p>Your request is with us. We'll be in touch during opening hours, Monday to Friday, 10am to 6pm, and Saturday, 9am to 4pm. Prefer to message? Send your details straight to us on WhatsApp.</p>
+        <p>Your request is with us. We'll be in touch during opening hours, Monday to Friday, 10am to 6pm. Prefer to message? Send your details straight to us on WhatsApp.</p>
         <a class="btn btn-red" id="q-wa" href="https://wa.me/447783518205" target="_blank" rel="noopener" data-track="whatsapp_click" style="width:100%">Send my details on WhatsApp</a>
         <button type="button" id="q-reset">Send another request</button>
       </div>
@@ -609,7 +609,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
     <dl class="facts">
       <div><dt class="label">Studio</dt><dd><a href="https://maps.app.goo.gl/kSN3ALRM9XkspXHj6" target="_blank" rel="noopener">Unit 11, Enterprise Park<br>147 Drakemire Dr, Glasgow G45 9EE</a></dd></div>
-      <div><dt class="label">Hours</dt><dd>Mon to Fri, 10am to 6pm<br>Sat, 9am to 4pm<br>Sun, closed</dd></div>
+      <div><dt class="label">Hours</dt><dd>Mon to Fri, 10am to 6pm<br>Sat and Sun, closed</dd></div>
       <div><dt class="label">Email</dt><dd><a href="mailto:contact@heritageautocare.co.uk">contact@heritageautocare.co.uk</a></dd></div>
     </dl>
   </div>
@@ -690,7 +690,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   try {
     var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
     var wd = p.filter(function(x){return x.type==='weekday';})[0].value, hr = +p.filter(function(x){return x.type==='hour';})[0].value;
-    if (!((['Mon','Tue','Wed','Thu','Fri'].indexOf(wd) > -1 && hr >= 10 && hr < 18) || (wd === 'Sat' && hr >= 9 && hr < 16))){
+    if (!(['Mon','Tue','Wed','Thu','Fri'].indexOf(wd) > -1 && hr >= 10 && hr < 18)){
       var m = $('#mbar-alt'); m.href = 'https://wa.me/447783518205'; m.target = '_blank'; m.rel = 'noopener'; m.setAttribute('data-track','whatsapp_click');
       m.innerHTML = '<img src="../assets/icon-whatsapp.svg" alt="" style="width:18px;height:18px"><span>WhatsApp</span>';
     }
