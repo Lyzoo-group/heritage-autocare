@@ -1,8 +1,9 @@
 // Heritage Auto Care: site settings shared by every page.
 // Fill these in when the services are ready. Empty values keep the current behaviour.
 window.HERITAGE_SITE = {
-  // Where quote requests are sent (POSTed as JSON). For example a Urable, Zapier or form webhook URL.
-  quoteEndpoint: '',
+  // Where quote requests are sent (POSTed as JSON). FormSubmit emails each request to contact@heritageautocare.co.uk.
+  // First use: FormSubmit sends an 'Activate Form' email to that inbox; click it once, then every request is delivered.
+  quoteEndpoint: 'https://formsubmit.co/ajax/contact@heritageautocare.co.uk',
   // Your Urable online booking link. When set, a "Book online" button appears next to every quote form.
   bookingUrl: '',
   // URL of the deployed Google reviews worker (see integrations/google-reviews-worker.js).

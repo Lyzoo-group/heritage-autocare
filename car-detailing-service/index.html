@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     (endpoint + customer-write key in ../assets/ceramic-urable-config.js; origin
     "Website - Google Ads - Car Detailing"). On success it pushes generate_lead
     (form: car_detailing_quote) to GTM-W9SR5JPQ, where the Google Ads conversion
-    lives, then opens the shared thank-you page /thank-you/.
+    lives, then opens its own thank-you page /car-detailing-service/thank-you/.
     Still to do: a privacy policy page (Google Ads asks for one on lead forms).
 -->
 
@@ -470,7 +470,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <textarea class="hac-field-input" name="additionalInfo" rows="2" placeholder="Swirl marks, pet hair, a spill, a deadline..."></textarea></label>
         <p class="form-alert" id="q-alert" role="alert" hidden>Sorry, your request did not go through. Please call <a href="tel:+447783518205">07783 518 205</a> or <a href="https://wa.me/447783518205" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
         <button class="hac-btn hac-btn-primary hac-btn-lg" id="q-btn" type="submit">Get my free quote</button>
-        <p class="fineprint">We only use your details to reply to your enquiry.</p>
+        <p class="fineprint">We only use your details to reply to your enquiry. <a href="https://heritageautocare.co.uk/privacy-policy/" style="color:inherit;text-decoration:underline">Privacy policy</a></p>
       </form>
     </div>
   </div>
@@ -811,7 +811,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
     <p class="seo">Heritage Auto Care is a car detailing studio in Glasgow offering professional car detailing, interior auto detailing, paint correction and paint protection to private, trade and fleet customers. If you have been searching for auto detailing near me, professional car detailing near me or somewhere to detail my car near me in Glasgow, our studio is on Drakemire Drive in G45.</p>
     <div class="fbot">
-      <span>© 2026 Heritage Auto Care</span>
+      <span>© 2026 Heritage Auto Care · <a href="https://heritageautocare.co.uk/privacy-policy/" style="color:inherit">Privacy policy</a></span>
       <span class="socials">
         <a href="https://www.instagram.com/heritageautocare" aria-label="Heritage Auto Care on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.tiktok.com/@heritageautocare" aria-label="Heritage Auto Care on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3h-2.6v12.1a2.6 2.6 0 1 1-2.1-2.55V9.9A5.6 5.6 0 1 0 16.9 15.4V9.2a6.5 6.5 0 0 0 3.6 1.1V7.6a3.9 3.9 0 0 1-4-4.6z"/></svg></a>
@@ -961,7 +961,9 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   function track(ev, d) { window.dataLayer.push(Object.assign({ event: ev }, d || {})); }
   var URABLE = window.URABLE_CONFIG || {}, ENDPOINT = URABLE.endpoint || '';
   var ORIGIN = 'Website - Google Ads - Car Detailing', PAGE = 'https://heritageautocare.co.uk/car-detailing-service/';
-  var THANK_YOU = '/thank-you/';
+  /* own thank-you page, like the ceramic page: /car-detailing-service/thank-you/ */
+  var base = location.href.split(/[?#]/)[0].replace(/index\.html?$/i, ''); if (!/\/$/.test(base)) base += '/';
+  var THANK_YOU = base + 'thank-you/';
   var SIZE = { s: 'Small', m: 'Medium', l: 'Large', xl: 'XL / Prestige', '?': 'Not sure' };
 
   /* keep the ad's UTM / gclid for the lead note */
@@ -1027,7 +1029,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         if (f.need) wa.push('What the car needs: ' + f.need);
         if (f.info) wa.push('Notes: ' + f.info);
         try {
-          sessionStorage.setItem('heritage_lead', JSON.stringify({ confirmed: true, createdAt: Date.now(), service: 'car detailing', form: 'car_detailing_quote', back: '/car-detailing-service/#quote' }));
+          sessionStorage.setItem('heritage_lead', JSON.stringify({ confirmed: true, createdAt: Date.now(), service: 'car detailing', form: 'car_detailing_quote', back: '../#quote' }));
           sessionStorage.setItem('heritage_lead_wa', wa.join('\n'));
         } catch (e) {}
         var gone = false, timer;
